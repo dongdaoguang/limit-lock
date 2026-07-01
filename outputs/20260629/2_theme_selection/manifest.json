@@ -1,0 +1,20 @@
+{
+  "csv_files": {
+    "theme_candidates": "outputs/20260629/2_theme_selection/theme_candidates.csv",
+    "theme_selection_decision_trace": "outputs/20260629/2_theme_selection/theme_selection_decision_trace.csv"
+  },
+  "input_file": "outputs/20260629/2_theme_selection/input.json",
+  "log_file": "outputs/20260629/2_theme_selection/run_theme_selection.log",
+  "output_dir": "outputs/20260629/2_theme_selection",
+  "result_file": "outputs/20260629/2_theme_selection/result.json",
+  "source_files": {
+    "failed_limit_up_pool": "outputs/20260629/1_market_cycle/failed_limit_up_pool.csv",
+    "limit_down_detected_from_snapshot": "outputs/20260629/1_market_cycle/limit_down_detected_from_snapshot.csv",
+    "limit_down_pool": "outputs/20260629/1_market_cycle/limit_down_pool.csv",
+    "limit_up_pool": "outputs/20260629/1_market_cycle/limit_up_pool.csv",
+    "market_breadth_snapshot": "outputs/20260629/1_market_cycle/market_breadth_snapshot.csv",
+    "market_cycle_result": "outputs/20260629/1_market_cycle/result.json",
+    "previous_limit_feedback": "outputs/20260629/1_market_cycle/previous_limit_feedback.csv"
+  },
+  "trade_date": "2026-06-29"
+}

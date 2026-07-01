@@ -9,7 +9,6 @@ from pathlib import Path
 
 from limit_lock.market_cycle_job import (
     EastmoneyMarketDataFetcher,
-    compact_date,
     extract_pool_rows,
     fetch_previous_limit_up_payload,
     normalize_previous_limit_feedback_rows,
@@ -17,6 +16,7 @@ from limit_lock.market_cycle_job import (
     save_previous_limit_feedback_csv,
     write_json,
 )
+from limit_lock.output_paths import market_cycle_output_dir
 
 
 def main() -> None:
@@ -31,7 +31,7 @@ def main() -> None:
     args = parser.parse_args()
 
     trade_date = normalize_trade_date(args.date)
-    output_dir = Path(args.output_root) / f"market_cycle_{compact_date(trade_date)}"
+    output_dir = market_cycle_output_dir(args.output_root, trade_date)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     fetcher = EastmoneyMarketDataFetcher()

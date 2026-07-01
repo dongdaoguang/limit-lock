@@ -1,0 +1,19 @@
+{
+  "analysis_count": 40,
+  "csv_files": {
+    "stock_kline_analysis": "outputs/20260629/3_1_stock_kline_analysis/stock_kline_analysis.csv",
+    "stock_kline_analysis_decision_trace": "outputs/20260629/3_1_stock_kline_analysis/stock_kline_analysis_decision_trace.csv"
+  },
+  "input_file": "outputs/20260629/3_1_stock_kline_analysis/input.json",
+  "output_dir": "outputs/20260629/3_1_stock_kline_analysis",
+  "result_file": "outputs/20260629/3_1_stock_kline_analysis/result.json",
+  "shortlist_count": 40,
+  "source": "generated_after_preliminary_screen",
+  "source_files": {
+    "failed_limit_up_csv": "outputs/20260629/1_market_cycle/failed_limit_up_pool.csv",
+    "kline_csv": "outputs/20260629/kline_cache/all_candidate_kline.csv",
+    "limit_up_csv": "outputs/20260629/1_market_cycle/limit_up_pool.csv",
+    "previous_feedback_csv": "outputs/20260629/1_market_cycle/previous_limit_feedback.csv"
+  },
+  "trade_date": "2026-06-29"
+}

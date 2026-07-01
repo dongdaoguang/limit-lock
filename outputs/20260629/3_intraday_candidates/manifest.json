@@ -1,0 +1,32 @@
+{
+  "csv_files": {
+    "candidates": "outputs/20260629/3_intraday_candidates/candidates.csv",
+    "intraday_candidates_decision_trace": "outputs/20260629/3_intraday_candidates/intraday_candidates_decision_trace.csv",
+    "stock_kline_analysis": "outputs/20260629/3_1_stock_kline_analysis/stock_kline_analysis.csv",
+    "stock_kline_analysis_decision_trace": "outputs/20260629/3_1_stock_kline_analysis/stock_kline_analysis_decision_trace.csv"
+  },
+  "input_file": "outputs/20260629/3_intraday_candidates/input.json",
+  "kline_review": {
+    "analysis_count": 40,
+    "kline_csv": "outputs/20260629/kline_cache/all_candidate_kline.csv",
+    "shortlist_count": 40,
+    "source": "generated_after_preliminary_screen"
+  },
+  "output_dir": "outputs/20260629/3_intraday_candidates",
+  "result_file": "outputs/20260629/3_intraday_candidates/result.json",
+  "source_files": {
+    "failed_limit_up_pool": "outputs/20260629/1_market_cycle/failed_limit_up_pool.csv",
+    "generated_stock_kline_analysis_csv": "outputs/20260629/3_1_stock_kline_analysis/stock_kline_analysis.csv",
+    "generated_stock_kline_analysis_decision_trace": "outputs/20260629/3_1_stock_kline_analysis/stock_kline_analysis_decision_trace.csv",
+    "generated_stock_kline_analysis_result": "outputs/20260629/3_1_stock_kline_analysis/result.json",
+    "kline_csv": "outputs/20260629/kline_cache/all_candidate_kline.csv",
+    "limit_down_detected_from_snapshot": "outputs/20260629/1_market_cycle/limit_down_detected_from_snapshot.csv",
+    "limit_down_pool": "outputs/20260629/1_market_cycle/limit_down_pool.csv",
+    "limit_up_pool": "outputs/20260629/1_market_cycle/limit_up_pool.csv",
+    "market_breadth_snapshot": "outputs/20260629/1_market_cycle/market_breadth_snapshot.csv",
+    "market_cycle_result": "outputs/20260629/1_market_cycle/result.json",
+    "previous_limit_feedback": "outputs/20260629/1_market_cycle/previous_limit_feedback.csv",
+    "theme_selection_result": "outputs/20260629/2_theme_selection/result.json"
+  },
+  "trade_date": "2026-06-29"
+}

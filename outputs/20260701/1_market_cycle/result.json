@@ -1,0 +1,96 @@
+{
+  "allow_trade": true,
+  "attack_level": "标准出手",
+  "blocked_reasons": [],
+  "max_position_pct": 0.15,
+  "module": "market_cycle",
+  "next_context": {
+    "allow_trade": true,
+    "attack_level": "标准出手",
+    "blocked_reasons": [],
+    "data_quality": {
+      "all_a_snapshot_rows": 4000,
+      "date_matches_request": true,
+      "detected_limit_down_closed_rows": 11,
+      "detected_limit_down_rows": 27,
+      "failed_limit_pool_available": true,
+      "failed_limit_pool_rows": 74,
+      "limit_down_pool_rows": 6,
+      "limit_pool_available": true,
+      "limit_pool_rows": 152,
+      "previous_index_turnover_local_available": true,
+      "previous_index_turnover_rows": 2,
+      "previous_premium_sample_size": 76,
+      "snapshot_fallback_used": false
+    },
+    "market_regime": "修复",
+    "market_score": 76,
+    "max_position_pct": 0.15,
+    "preferred_next_modules": [
+      "theme_selection"
+    ],
+    "risk_flags": [
+      "晋级率偏低"
+    ],
+    "trade_date": "2026-07-01"
+  },
+  "regime": "修复",
+  "risk_flags": [
+    "晋级率偏低"
+  ],
+  "score": 76,
+  "signals": {
+    "avg_next_day_premium_pct": 2.92,
+    "breadth_ratio": 0.8329,
+    "component_scores": {
+      "breadth": 10,
+      "height": 7,
+      "index": 8,
+      "limit_up_heat": 20,
+      "premium": 12,
+      "risk_pressure": 13,
+      "turnover": 6
+    },
+    "failed_limit_up_count": 63,
+    "failed_rate_pct": 32.47,
+    "high_board_negative_count": 0,
+    "highest_consecutive_boards": 3,
+    "index_change_pct": 0.44,
+    "limit_down_count": 7,
+    "limit_up_count": 131,
+    "market_turnover_yi": 36600.04,
+    "metadata": {
+      "data_quality": {
+        "all_a_snapshot_rows": 4000,
+        "date_matches_request": true,
+        "detected_limit_down_closed_rows": 11,
+        "detected_limit_down_rows": 27,
+        "failed_limit_pool_available": true,
+        "failed_limit_pool_rows": 74,
+        "limit_down_pool_rows": 6,
+        "limit_pool_available": true,
+        "limit_pool_rows": 152,
+        "previous_index_turnover_local_available": true,
+        "previous_index_turnover_rows": 2,
+        "previous_premium_sample_size": 76,
+        "snapshot_fallback_used": false
+      },
+      "limit_down_detected_closed_count": 5,
+      "limit_down_detected_from_snapshot_count": 9,
+      "limit_down_merged_count": 7,
+      "limit_down_pool_count": 6,
+      "previous_limit_up_count": 113,
+      "previous_market_turnover_source": "local_index_turnover_snapshot_csv",
+      "previous_trade_date": "2026-06-30",
+      "requested_trade_date": "2026-07-01",
+      "snapshot_main_board_count": 2156,
+      "source": "eastmoney_public_endpoints",
+      "universe": "main_board_10cm_ex_st"
+    },
+    "promotion_rate_pct": 16.81,
+    "turnover_change_pct": 0.0
+  },
+  "status": "pass",
+  "summary": "市场周期为修复，评分76.0，建议标准出手，风险：晋级率偏低。",
+  "trade_date": "2026-07-01"
+}

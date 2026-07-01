@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from .market_cycle import MarketBreadthInput, MarketCycleAnalyzer, MarketCycleResult
+from .output_paths import market_cycle_output_dir
 
 
 EASTMONEY_UT = "7eea3edcaed734bea9cbfc24409ed989"
@@ -310,7 +311,8 @@ class DailyMarketCycleJob:
     ) -> dict[str, Any]:
         job_started_at = time.monotonic()
         trade_date = normalize_trade_date(trade_date)
-        output_dir = Path(output_root) / f"market_cycle_{compact_date(trade_date)}"
+        output_root = Path(output_root)
+        output_dir = market_cycle_output_dir(output_root, trade_date)
         output_dir.mkdir(parents=True, exist_ok=True)
         self.logger.info(
             "START market_cycle_job trade_date=%s output_dir=%s max_workers=%s",
@@ -319,7 +321,7 @@ class DailyMarketCycleJob:
             self.max_workers,
         )
 
-        payloads = self._collect_payloads(trade_date, output_dir)
+        payloads = self._collect_payloads(trade_date, output_root, output_dir)
         market_input = self._run_logged_step(
             "build_market_cycle_input",
             lambda: build_market_breadth_input(trade_date, payloads),
@@ -366,12 +368,12 @@ class DailyMarketCycleJob:
         )
         return {"manifest": manifest, "input": asdict(market_input), "result": result.to_dict()}
 
-    def _collect_payloads(self, trade_date: str, output_dir: Path) -> dict[str, Any]:
+    def _collect_payloads(self, trade_date: str, output_root: Path, output_dir: Path) -> dict[str, Any]:
         payloads: dict[str, Any] = {"csv_files": {}}
 
         payloads["previous_index_turnover_snapshot"] = self._run_logged_step(
             "find_local_previous_index_turnover_snapshot",
-            lambda: find_local_previous_index_turnover_snapshot(output_dir.parent, trade_date),
+            lambda: find_local_previous_index_turnover_snapshot(output_root, trade_date),
         )
         local_previous_turnover_rows = payloads["previous_index_turnover_snapshot"].get("rows") or []
         if local_previous_turnover_rows:
@@ -385,7 +387,7 @@ class DailyMarketCycleJob:
         collect_started_at = time.monotonic()
         collectors = {
             "limit_risk_pools": lambda: self._collect_limit_pool_payloads(trade_date, output_dir),
-            "market_breadth_snapshot": lambda: self._collect_market_breadth_payload(trade_date, output_dir),
+            "market_breadth_snapshot": lambda: self._collect_market_breadth_payload(trade_date, output_root, output_dir),
             "index_turnover_snapshot": lambda: self._collect_index_turnover_payload(trade_date, output_dir),
         }
         if not local_previous_turnover_rows:
@@ -420,7 +422,7 @@ class DailyMarketCycleJob:
         if not (payloads["previous_index_turnover_snapshot"].get("rows") or []):
             payloads["previous_index_turnover_snapshot"] = self._run_logged_step(
                 "load_previous_index_turnover_snapshot",
-                lambda: load_local_index_turnover_snapshot(output_dir.parent, previous_trade_date),
+                lambda: load_local_index_turnover_snapshot(output_root, previous_trade_date),
             )
         previous_turnover_rows = payloads["previous_index_turnover_snapshot"].get("rows") or []
         previous_turnover_summary = summarize_index_turnover_snapshot(previous_turnover_rows)
@@ -509,7 +511,7 @@ class DailyMarketCycleJob:
         )
         return payloads
 
-    def _collect_market_breadth_payload(self, trade_date: str, output_dir: Path) -> dict[str, Any]:
+    def _collect_market_breadth_payload(self, trade_date: str, output_root: Path, output_dir: Path) -> dict[str, Any]:
         if self.refresh_market_snapshot:
             local_snapshot_payload = {
                 "rows": [],
@@ -519,7 +521,7 @@ class DailyMarketCycleJob:
         else:
             local_snapshot_payload = self._run_logged_step(
                 "load_local_market_breadth_snapshot",
-                lambda: load_local_market_breadth_snapshot(output_dir.parent, trade_date),
+                lambda: load_local_market_breadth_snapshot(output_root, trade_date),
             )
         if local_snapshot_payload.get("rows"):
             snapshot_payload = local_snapshot_payload
@@ -1483,7 +1485,7 @@ def load_local_index_turnover_snapshot(
             "source": "local_index_turnover_snapshot_missing_date",
             "file": None,
         }
-    path = Path(output_root) / f"market_cycle_{compact_date(trade_date)}" / "index_turnover_snapshot.csv"
+    path = market_cycle_output_dir(output_root, trade_date) / "index_turnover_snapshot.csv"
     if not path.exists():
         return {
             "rows": [],
@@ -1511,7 +1513,7 @@ def load_local_market_breadth_snapshot(
             "source": "local_market_breadth_snapshot_missing_date",
             "file": None,
         }
-    path = Path(output_root) / f"market_cycle_{compact_date(trade_date)}" / "market_breadth_snapshot.csv"
+    path = market_cycle_output_dir(output_root, trade_date) / "market_breadth_snapshot.csv"
     if not path.exists():
         return {
             "rows": [],

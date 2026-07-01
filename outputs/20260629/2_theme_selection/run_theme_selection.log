@@ -1,0 +1,17 @@
+2026-07-01 16:00:56 INFO MainThread START theme_selection_job trade_date=2026-06-29 output_dir=outputs/20260629/2_theme_selection
+2026-07-01 16:00:56 INFO MainThread START load_theme_selection_input
+2026-07-01 16:00:56 INFO MainThread DONE load_theme_selection_input duration=0.01s
+2026-07-01 16:00:56 INFO MainThread START analyze_theme_selection
+2026-07-01 16:00:56 INFO MainThread DONE analyze_theme_selection duration=0.00s
+2026-07-01 16:00:56 INFO MainThread METRIC theme_selection_result score=72 status=watch selected=0 watch=1
+2026-07-01 16:00:56 INFO MainThread START write_theme_candidates_csv
+2026-07-01 16:00:56 INFO MainThread DONE write_theme_candidates_csv duration=0.00s
+2026-07-01 16:00:56 INFO MainThread START write_theme_selection_decision_trace_csv
+2026-07-01 16:00:56 INFO MainThread DONE write_theme_selection_decision_trace_csv duration=0.00s
+2026-07-01 16:00:56 INFO MainThread START write_input_json
+2026-07-01 16:00:56 INFO MainThread DONE write_input_json duration=0.17s
+2026-07-01 16:00:56 INFO MainThread START write_result_json
+2026-07-01 16:00:56 INFO MainThread DONE write_result_json duration=0.00s
+2026-07-01 16:00:56 INFO MainThread START write_manifest_json
+2026-07-01 16:00:56 INFO MainThread DONE write_manifest_json duration=0.00s
+2026-07-01 16:00:56 INFO MainThread DONE theme_selection_job duration=0.19s trade_date=2026-06-29 output_dir=outputs/20260629/2_theme_selection

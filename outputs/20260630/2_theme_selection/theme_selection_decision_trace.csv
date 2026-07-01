@@ -1,0 +1,379 @@
+﻿trade_date,theme_rank,theme_name,row_type,indicator,indicator_name,meaning,input_value,score,max_score,scoring_rule,decision_reason,result_value
+2026-06-30,1,半导体,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=8,25,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数>=8，热度充分扩散,84
+2026-06-30,1,半导体,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=1; first_board_count=6; late_board_ratio=0.875,16,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有2板以上高度且首板补涨存在,84
+2026-06-30,1,半导体,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.38; seal_amount_to_float_mcap=0.004044; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,84
+2026-06-30,1,半导体,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=3; theme_promotion_rate_pct=66.67; theme_avg_next_day_premium_pct=5.32; theme_high_board_negative_count=0,20,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率>=40%且平均溢价>=3%,84
+2026-06-30,1,半导体,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=20829359824.0; median_amount_yuan=2734496312.0; median_float_market_cap_yuan=35878780846.13,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,84
+2026-06-30,1,半导体,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,84
+2026-06-30,1,半导体,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=84; risk_flags=后排为主、题材不纯,84,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=pass,pass
+2026-06-30,2,汽车零部,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=7,20,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数5-7，热度较强,74
+2026-06-30,2,汽车零部,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=1; first_board_count=6; late_board_ratio=0.8571,16,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有2板以上高度且首板补涨存在,74
+2026-06-30,2,汽车零部,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.57; seal_amount_to_float_mcap=0.004836; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,74
+2026-06-30,2,汽车零部,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=100.0; theme_avg_next_day_premium_pct=3.4; theme_high_board_negative_count=0,20,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率>=40%且平均溢价>=3%,74
+2026-06-30,2,汽车零部,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=4510894662.0; median_amount_yuan=449877248.0; median_float_market_cap_yuan=9651902080.0,5,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材容量一般,74
+2026-06-30,2,汽车零部,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,74
+2026-06-30,2,汽车零部,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=74; risk_flags=后排为主、题材不纯,74,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=watch,watch
+2026-06-30,3,化学制品,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=7,20,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数5-7，热度较强,73
+2026-06-30,3,化学制品,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=3; first_board_count=5; late_board_ratio=0.5714,16,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有2板以上高度且首板补涨存在,73
+2026-06-30,3,化学制品,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=2.57; seal_amount_to_float_mcap=0.003822; failed_pool_count=1,2,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板次数偏多，封板稳定性不足；同题材存在炸板样本,73
+2026-06-30,3,化学制品,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=5; theme_promotion_rate_pct=40.0; theme_avg_next_day_premium_pct=7.33; theme_high_board_negative_count=0,20,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率>=40%且平均溢价>=3%,73
+2026-06-30,3,化学制品,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=20774517569.0; median_amount_yuan=1113667872.0; median_float_market_cap_yuan=22721185607.28,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,73
+2026-06-30,3,化学制品,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,73
+2026-06-30,3,化学制品,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=73; risk_flags=后排为主、炸板偏多、题材不纯,73,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=watch,watch
+2026-06-30,4,通用设备,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=8,25,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数>=8，热度充分扩散,72
+2026-06-30,4,通用设备,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=2; first_board_count=7; late_board_ratio=0.625,16,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有2板以上高度且首板补涨存在,72
+2026-06-30,4,通用设备,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.75; seal_amount_to_float_mcap=0.003322; failed_pool_count=1,6,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住；同题材存在炸板样本,72
+2026-06-30,4,通用设备,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=5; theme_promotion_rate_pct=20.0; theme_avg_next_day_premium_pct=1.6; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,72
+2026-06-30,4,通用设备,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=5495676006.0; median_amount_yuan=485296488.0; median_float_market_cap_yuan=12221264180.72,5,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材容量一般,72
+2026-06-30,4,通用设备,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,72
+2026-06-30,4,通用设备,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=72; risk_flags=后排为主、持续性不足、题材不纯,72,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=watch,watch
+2026-06-30,5,光学光电,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=8,25,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数>=8，热度充分扩散,67
+2026-06-30,5,光学光电,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=6; first_board_count=8; late_board_ratio=0.125,12,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,以首板为主但前排封板较早,67
+2026-06-30,5,光学光电,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.5; seal_amount_to_float_mcap=0.007387; failed_pool_count=2,10,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认；同题材存在炸板样本,67
+2026-06-30,5,光学光电,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=-1.72; theme_high_board_negative_count=0,5,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率低且平均溢价偏弱,67
+2026-06-30,5,光学光电,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=15644771840.0; median_amount_yuan=1032426112.0; median_float_market_cap_yuan=15582495116.88,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,67
+2026-06-30,5,光学光电,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,67
+2026-06-30,5,光学光电,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=67; risk_flags=持续性不足、题材不纯,67,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=watch,watch
+2026-06-30,6,消费电子,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=3,15,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数3-4，具备局部强度,67
+2026-06-30,6,消费电子,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=0; first_board_count=2; late_board_ratio=1.0,16,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有2板以上高度且首板补涨存在,67
+2026-06-30,6,消费电子,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.001303; failed_pool_count=1,6,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住；同题材存在炸板样本,67
+2026-06-30,6,消费电子,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=2; theme_promotion_rate_pct=50.0; theme_avg_next_day_premium_pct=0.21; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,67
+2026-06-30,6,消费电子,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=6802266240.0; median_amount_yuan=1370703120.0; median_float_market_cap_yuan=16132788741.0,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,67
+2026-06-30,6,消费电子,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,67
+2026-06-30,6,消费电子,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=67; risk_flags=后排为主、封单偏弱、题材不纯,67,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=watch,watch
+2026-06-30,7,塑料,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,63
+2026-06-30,7,塑料,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=3; front_row_count=2; first_board_count=1; late_board_ratio=0.0,20,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有3板及以上高度且10点前前排充足,63
+2026-06-30,7,塑料,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.017631; failed_pool_count=1,13,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板少且封单/流通市值比例充足；同题材存在炸板样本,63
+2026-06-30,7,塑料,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=2; theme_promotion_rate_pct=50.0; theme_avg_next_day_premium_pct=-4.91; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,63
+2026-06-30,7,塑料,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=495239317.0; median_amount_yuan=247619658.5; median_float_market_cap_yuan=7014274834.06,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,63
+2026-06-30,7,塑料,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,63
+2026-06-30,7,塑料,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=63; risk_flags=持续性不足、容量不足、题材不纯,63,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=watch,watch
+2026-06-30,8,计算机设,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,60
+2026-06-30,8,计算机设,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=1; first_board_count=1; late_board_ratio=0.5,16,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有2板以上高度且首板补涨存在,60
+2026-06-30,8,计算机设,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.003094; failed_pool_count=2,6,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住；同题材存在炸板样本,60
+2026-06-30,8,计算机设,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=4; theme_promotion_rate_pct=25.0; theme_avg_next_day_premium_pct=-1.77; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,60
+2026-06-30,8,计算机设,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=15475239606.0; median_amount_yuan=7737619803.0; median_float_market_cap_yuan=79780980536.36,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,60
+2026-06-30,8,计算机设,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,60
+2026-06-30,8,计算机设,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=60; risk_flags=后排为主、炸板偏多、持续性不足、题材不纯,60,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=watch,watch
+2026-06-30,9,通信设备,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=5,20,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数5-7，热度较强,60
+2026-06-30,9,通信设备,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=3; first_board_count=5; late_board_ratio=0.4,12,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,以首板为主但前排封板较早,60
+2026-06-30,9,通信设备,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.4; seal_amount_to_float_mcap=0.003367; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,60
+2026-06-30,9,通信设备,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,60
+2026-06-30,9,通信设备,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=3444270800.0; median_amount_yuan=480803568.0; median_float_market_cap_yuan=14519647582.02,5,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材容量一般,60
+2026-06-30,9,通信设备,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,60
+2026-06-30,9,通信设备,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=60; risk_flags=数据不足、题材不纯,60,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=watch,watch
+2026-06-30,10,房地产开,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,58
+2026-06-30,10,房地产开,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=1; first_board_count=1; late_board_ratio=0.5,16,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有2板以上高度且首板补涨存在,58
+2026-06-30,10,房地产开,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=5.5; seal_amount_to_float_mcap=0.005317; failed_pool_count=0,4,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板次数偏多，封板稳定性不足,58
+2026-06-30,10,房地产开,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=100.0; theme_avg_next_day_premium_pct=-0.1; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,58
+2026-06-30,10,房地产开,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=3337264288.0; median_amount_yuan=1668632144.0; median_float_market_cap_yuan=16294621045.62,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,58
+2026-06-30,10,房地产开,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,58
+2026-06-30,10,房地产开,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=58; risk_flags=后排为主、炸板偏多、持续性不足、题材不纯,58,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,11,饰品,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,58
+2026-06-30,11,饰品,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=0; first_board_count=1; late_board_ratio=1.0,16,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有2板以上高度且首板补涨存在,58
+2026-06-30,11,饰品,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.006143; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,58
+2026-06-30,11,饰品,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=100.0; theme_avg_next_day_premium_pct=-0.65; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,58
+2026-06-30,11,饰品,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=462392754.0; median_amount_yuan=231196377.0; median_float_market_cap_yuan=5275234264.47,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,58
+2026-06-30,11,饰品,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,58
+2026-06-30,11,饰品,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=58; risk_flags=后排为主、持续性不足、容量不足、题材不纯,58,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,12,元件,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,56
+2026-06-30,12,元件,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=0; first_board_count=1; late_board_ratio=1.0,16,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有2板以上高度且首板补涨存在,56
+2026-06-30,12,元件,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=4.0; seal_amount_to_float_mcap=0.002628; failed_pool_count=2,2,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板次数偏多，封板稳定性不足；同题材存在炸板样本,56
+2026-06-30,12,元件,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=100.0; theme_avg_next_day_premium_pct=-6.7; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,56
+2026-06-30,12,元件,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=5940973568.0; median_amount_yuan=2970486784.0; median_float_market_cap_yuan=33293634039.13,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,56
+2026-06-30,12,元件,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,56
+2026-06-30,12,元件,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=56; risk_flags=后排为主、炸板偏多、封单偏弱、持续性不足、题材不纯,56,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,13,风电设备,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,53
+2026-06-30,13,风电设备,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=2; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,53
+2026-06-30,13,风电设备,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.005578; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,53
+2026-06-30,13,风电设备,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,53
+2026-06-30,13,风电设备,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=5216556880.0; median_amount_yuan=2608278440.0; median_float_market_cap_yuan=45488590333.98,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,53
+2026-06-30,13,风电设备,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,53
+2026-06-30,13,风电设备,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=53; risk_flags=数据不足、题材不纯,53,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,14,家居用品,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=3,15,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数3-4，具备局部强度,52
+2026-06-30,14,家居用品,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=2; first_board_count=3; late_board_ratio=0.3333,12,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,以首板为主但前排封板较早,52
+2026-06-30,14,家居用品,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.33; seal_amount_to_float_mcap=0.003964; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,52
+2026-06-30,14,家居用品,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,52
+2026-06-30,14,家居用品,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=787465900.0; median_amount_yuan=170527767.0; median_float_market_cap_yuan=8959431854.08,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,52
+2026-06-30,14,家居用品,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,52
+2026-06-30,14,家居用品,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=52; risk_flags=数据不足、容量不足、题材不纯,52,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,15,小金属,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,51
+2026-06-30,15,小金属,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=2; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,51
+2026-06-30,15,小金属,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.5; seal_amount_to_float_mcap=0.006459; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,51
+2026-06-30,15,小金属,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,51
+2026-06-30,15,小金属,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=3910885680.0; median_amount_yuan=1955442840.0; median_float_market_cap_yuan=15110356423.98,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,51
+2026-06-30,15,小金属,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,51
+2026-06-30,15,小金属,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=51; risk_flags=后排为主、数据不足、题材不纯,51,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,16,其他电源,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,50
+2026-06-30,16,其他电源,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=2; late_board_ratio=0.5,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,50
+2026-06-30,16,其他电源,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.5; seal_amount_to_float_mcap=0.001954; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,50
+2026-06-30,16,其他电源,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=2; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=0.11; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,50
+2026-06-30,16,其他电源,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=1006055074.0; median_amount_yuan=503027537.0; median_float_market_cap_yuan=16528250667.0,8,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额较好，可支持短线参与,50
+2026-06-30,16,其他电源,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,50
+2026-06-30,16,其他电源,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=50; risk_flags=后排为主、封单偏弱、持续性不足、题材不纯,50,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,17,专用设备,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=3,15,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数3-4，具备局部强度,49
+2026-06-30,17,专用设备,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=2; first_board_count=3; late_board_ratio=0.3333,12,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,以首板为主但前排封板较早,49
+2026-06-30,17,专用设备,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.33; seal_amount_to_float_mcap=0.005675; failed_pool_count=2,10,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认；同题材存在炸板样本,49
+2026-06-30,17,专用设备,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=-2.06; theme_high_board_negative_count=0,5,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率低且平均溢价偏弱,49
+2026-06-30,17,专用设备,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=1138473018.0; median_amount_yuan=356856608.0; median_float_market_cap_yuan=7321703726.92,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,49
+2026-06-30,17,专用设备,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,49
+2026-06-30,17,专用设备,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=49; risk_flags=持续性不足、题材不纯,49,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,18,通信服务,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,49
+2026-06-30,18,通信服务,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=2; late_board_ratio=0.5,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,49
+2026-06-30,18,通信服务,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.008488; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,49
+2026-06-30,18,通信服务,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,49
+2026-06-30,18,通信服务,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=1366165373.0; median_amount_yuan=683082686.5; median_float_market_cap_yuan=9476674786.92,8,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额较好，可支持短线参与,49
+2026-06-30,18,通信服务,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,49
+2026-06-30,18,通信服务,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=49; risk_flags=后排为主、数据不足、题材不纯,49,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,19,电网设备,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,48
+2026-06-30,19,电网设备,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=2; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,48
+2026-06-30,19,电网设备,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.5; seal_amount_to_float_mcap=0.008612; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,48
+2026-06-30,19,电网设备,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=2; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=0.61; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,48
+2026-06-30,19,电网设备,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=561527064.0; median_amount_yuan=280763532.0; median_float_market_cap_yuan=4085413945.74,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,48
+2026-06-30,19,电网设备,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,48
+2026-06-30,19,电网设备,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=48; risk_flags=后排为主、持续性不足、容量不足、题材不纯,48,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,20,化学制药,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,47
+2026-06-30,20,化学制药,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=0; first_board_count=0; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,47
+2026-06-30,20,化学制药,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.005539; failed_pool_count=1,10,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认；同题材存在炸板样本,47
+2026-06-30,20,化学制药,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=9; theme_promotion_rate_pct=11.11; theme_avg_next_day_premium_pct=6.59; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,47
+2026-06-30,20,化学制药,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=893900752.0; median_amount_yuan=893900752.0; median_float_market_cap_yuan=6470710808.67,8,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额较好，可支持短线参与,47
+2026-06-30,20,化学制药,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,47
+2026-06-30,20,化学制药,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=47; risk_flags=题材独苗、炸板偏多、持续性不足、容量不足、题材不纯,47,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,21,环保设备,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,47
+2026-06-30,21,环保设备,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,47
+2026-06-30,21,环保设备,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.004072; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,47
+2026-06-30,21,环保设备,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=1.79; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,47
+2026-06-30,21,环保设备,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=1312628624.0; median_amount_yuan=1312628624.0; median_float_market_cap_yuan=35356246956.81,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,47
+2026-06-30,21,环保设备,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,47
+2026-06-30,21,环保设备,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=47; risk_flags=题材独苗、持续性不足、题材不纯,47,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,22,电子化学,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,46
+2026-06-30,22,电子化学,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,46
+2026-06-30,22,电子化学,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.010719; failed_pool_count=0,15,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板少且封单/流通市值比例充足,46
+2026-06-30,22,电子化学,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=-2.29; theme_high_board_negative_count=0,5,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率低且平均溢价偏弱,46
+2026-06-30,22,电子化学,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=2112264720.0; median_amount_yuan=2112264720.0; median_float_market_cap_yuan=19058192796.16,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,46
+2026-06-30,22,电子化学,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,46
+2026-06-30,22,电子化学,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=46; risk_flags=题材独苗、持续性不足、题材不纯,46,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,23,包装印刷,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,45
+2026-06-30,23,包装印刷,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=2; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,45
+2026-06-30,23,包装印刷,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.5; seal_amount_to_float_mcap=0.007605; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,45
+2026-06-30,23,包装印刷,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,45
+2026-06-30,23,包装印刷,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=549880295.0; median_amount_yuan=274940147.5; median_float_market_cap_yuan=4420975912.39,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,45
+2026-06-30,23,包装印刷,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,45
+2026-06-30,23,包装印刷,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=45; risk_flags=数据不足、容量不足、题材不纯,45,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,24,化学原料,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,45
+2026-06-30,24,化学原料,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=2; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,45
+2026-06-30,24,化学原料,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.001682; failed_pool_count=1,6,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住；同题材存在炸板样本,45
+2026-06-30,24,化学原料,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,45
+2026-06-30,24,化学原料,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=2598730016.0; median_amount_yuan=1299365008.0; median_float_market_cap_yuan=22265250522.72,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,45
+2026-06-30,24,化学原料,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,45
+2026-06-30,24,化学原料,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=45; risk_flags=后排为主、封单偏弱、数据不足、题材不纯,45,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,25,医疗器械,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,45
+2026-06-30,25,医疗器械,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=1; first_board_count=0; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,45
+2026-06-30,25,医疗器械,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.006581; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,45
+2026-06-30,25,医疗器械,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=2; theme_promotion_rate_pct=50.0; theme_avg_next_day_premium_pct=0.41; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,45
+2026-06-30,25,医疗器械,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=80712170.0; median_amount_yuan=80712170.0; median_float_market_cap_yuan=4437015696.75,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,45
+2026-06-30,25,医疗器械,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,45
+2026-06-30,25,医疗器械,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=45; risk_flags=题材独苗、容量不足、题材不纯,45,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,26,家电零部,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=3,15,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数3-4，具备局部强度,45
+2026-06-30,26,家电零部,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=3; late_board_ratio=0.6667,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,45
+2026-06-30,26,家电零部,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=2.33; seal_amount_to_float_mcap=0.003504; failed_pool_count=0,4,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板次数偏多，封板稳定性不足,45
+2026-06-30,26,家电零部,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=-1.31; theme_high_board_negative_count=0,5,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率低且平均溢价偏弱,45
+2026-06-30,26,家电零部,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=2929950947.0; median_amount_yuan=1030907120.0; median_float_market_cap_yuan=21141302005.53,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,45
+2026-06-30,26,家电零部,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,45
+2026-06-30,26,家电零部,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=45; risk_flags=后排为主、炸板偏多、持续性不足、题材不纯,45,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,27,橡胶,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,45
+2026-06-30,27,橡胶,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=1; first_board_count=0; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,45
+2026-06-30,27,橡胶,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.008778; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,45
+2026-06-30,27,橡胶,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=2; theme_promotion_rate_pct=50.0; theme_avg_next_day_premium_pct=-3.05; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,45
+2026-06-30,27,橡胶,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=129215391.0; median_amount_yuan=129215391.0; median_float_market_cap_yuan=10165811420.72,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,45
+2026-06-30,27,橡胶,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,45
+2026-06-30,27,橡胶,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=45; risk_flags=题材独苗、持续性不足、容量不足、题材不纯,45,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,28,照明设备,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,45
+2026-06-30,28,照明设备,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=1; first_board_count=0; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,45
+2026-06-30,28,照明设备,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.009336; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,45
+2026-06-30,28,照明设备,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=100.0; theme_avg_next_day_premium_pct=-0.9; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,45
+2026-06-30,28,照明设备,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=95437821.0; median_amount_yuan=95437821.0; median_float_market_cap_yuan=5978845639.78,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,45
+2026-06-30,28,照明设备,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,45
+2026-06-30,28,照明设备,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=45; risk_flags=题材独苗、持续性不足、容量不足、题材不纯,45,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,29,燃气Ⅱ,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,45
+2026-06-30,29,燃气Ⅱ,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,45
+2026-06-30,29,燃气Ⅱ,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=23.0; seal_amount_to_float_mcap=0.00024; failed_pool_count=0,4,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板次数偏多，封板稳定性不足,45
+2026-06-30,29,燃气Ⅱ,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=4.19; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,45
+2026-06-30,29,燃气Ⅱ,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=1069329376.0; median_amount_yuan=1069329376.0; median_float_market_cap_yuan=16115329377.0,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,45
+2026-06-30,29,燃气Ⅱ,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,45
+2026-06-30,29,燃气Ⅱ,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=45; risk_flags=题材独苗、炸板偏多、封单偏弱、持续性不足、题材不纯,45,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,30,能源金属,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,44
+2026-06-30,30,能源金属,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,44
+2026-06-30,30,能源金属,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.002514; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,44
+2026-06-30,30,能源金属,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,44
+2026-06-30,30,能源金属,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=2169740256.0; median_amount_yuan=2169740256.0; median_float_market_cap_yuan=41955341253.74,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,44
+2026-06-30,30,能源金属,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,44
+2026-06-30,30,能源金属,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=44; risk_flags=题材独苗、封单偏弱、数据不足、题材不纯,44,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,31,军工电子,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,43
+2026-06-30,31,军工电子,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,43
+2026-06-30,31,军工电子,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.010882; failed_pool_count=0,15,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板少且封单/流通市值比例充足,43
+2026-06-30,31,军工电子,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,43
+2026-06-30,31,军工电子,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=450553024.0; median_amount_yuan=450553024.0; median_float_market_cap_yuan=9105128159.04,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,43
+2026-06-30,31,军工电子,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,43
+2026-06-30,31,军工电子,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=43; risk_flags=题材独苗、数据不足、容量不足、题材不纯,43,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,32,基础建设,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,43
+2026-06-30,32,基础建设,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=0; first_board_count=0; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,43
+2026-06-30,32,基础建设,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.005081; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,43
+2026-06-30,32,基础建设,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=2; theme_promotion_rate_pct=50.0; theme_avg_next_day_premium_pct=1.24; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,43
+2026-06-30,32,基础建设,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=314075040.0; median_amount_yuan=314075040.0; median_float_market_cap_yuan=4032748690.7,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,43
+2026-06-30,32,基础建设,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,43
+2026-06-30,32,基础建设,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=43; risk_flags=题材独苗、容量不足、题材不纯,43,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,33,电力,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,43
+2026-06-30,33,电力,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=2; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,43
+2026-06-30,33,电力,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.006176; failed_pool_count=1,10,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认；同题材存在炸板样本,43
+2026-06-30,33,电力,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,43
+2026-06-30,33,电力,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=394385055.0; median_amount_yuan=197192527.5; median_float_market_cap_yuan=9782169540.33,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,43
+2026-06-30,33,电力,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,43
+2026-06-30,33,电力,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=43; risk_flags=数据不足、容量不足、题材不纯,43,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,34,IT服务Ⅱ,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,42
+2026-06-30,34,IT服务Ⅱ,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,42
+2026-06-30,34,IT服务Ⅱ,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.004391; failed_pool_count=1,6,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住；同题材存在炸板样本,42
+2026-06-30,34,IT服务Ⅱ,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,42
+2026-06-30,34,IT服务Ⅱ,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=4698481920.0; median_amount_yuan=4698481920.0; median_float_market_cap_yuan=82541697371.64,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,42
+2026-06-30,34,IT服务Ⅱ,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,42
+2026-06-30,34,IT服务Ⅱ,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=42; risk_flags=题材独苗、炸板偏多、数据不足、题材不纯,42,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,35,化妆品,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,42
+2026-06-30,35,化妆品,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=0; first_board_count=0; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,42
+2026-06-30,35,化妆品,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=7.0; seal_amount_to_float_mcap=0.002185; failed_pool_count=0,4,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板次数偏多，封板稳定性不足,42
+2026-06-30,35,化妆品,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=100.0; theme_avg_next_day_premium_pct=3.52; theme_high_board_negative_count=0,20,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率>=40%且平均溢价>=3%,42
+2026-06-30,35,化妆品,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=418502352.0; median_amount_yuan=418502352.0; median_float_market_cap_yuan=11284140000.0,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,42
+2026-06-30,35,化妆品,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,42
+2026-06-30,35,化妆品,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=42; risk_flags=题材独苗、炸板偏多、封单偏弱、容量不足、题材不纯,42,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,36,地面兵装,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,42
+2026-06-30,36,地面兵装,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,42
+2026-06-30,36,地面兵装,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.004718; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,42
+2026-06-30,36,地面兵装,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,42
+2026-06-30,36,地面兵装,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=1317062752.0; median_amount_yuan=1317062752.0; median_float_market_cap_yuan=18653106250.68,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,42
+2026-06-30,36,地面兵装,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,42
+2026-06-30,36,地面兵装,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=42; risk_flags=题材独苗、数据不足、题材不纯,42,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,37,金属新材,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,42
+2026-06-30,37,金属新材,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,42
+2026-06-30,37,金属新材,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.003756; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,42
+2026-06-30,37,金属新材,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,42
+2026-06-30,37,金属新材,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=1451344384.0; median_amount_yuan=1451344384.0; median_float_market_cap_yuan=18466874491.87,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,42
+2026-06-30,37,金属新材,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,42
+2026-06-30,37,金属新材,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=42; risk_flags=题材独苗、数据不足、题材不纯,42,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,38,一般零售,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,41
+2026-06-30,38,一般零售,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=2; front_row_count=1; first_board_count=0; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,41
+2026-06-30,38,一般零售,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.003199; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,41
+2026-06-30,38,一般零售,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=4; theme_promotion_rate_pct=25.0; theme_avg_next_day_premium_pct=7.94; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,41
+2026-06-30,38,一般零售,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=357583120.0; median_amount_yuan=357583120.0; median_float_market_cap_yuan=13651285888.8,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,41
+2026-06-30,38,一般零售,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,41
+2026-06-30,38,一般零售,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=41; risk_flags=题材独苗、容量不足、题材不纯,41,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,39,专业连锁,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,40
+2026-06-30,39,专业连锁,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,40
+2026-06-30,39,专业连锁,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.005136; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,40
+2026-06-30,39,专业连锁,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,40
+2026-06-30,39,专业连锁,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=160517894.0; median_amount_yuan=160517894.0; median_float_market_cap_yuan=7988211418.2,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,40
+2026-06-30,39,专业连锁,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,40
+2026-06-30,39,专业连锁,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=40; risk_flags=题材独苗、数据不足、容量不足、题材不纯,40,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,40,厨卫电器,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,40
+2026-06-30,40,厨卫电器,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,40
+2026-06-30,40,厨卫电器,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.00578; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,40
+2026-06-30,40,厨卫电器,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,40
+2026-06-30,40,厨卫电器,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=104923290.0; median_amount_yuan=104923290.0; median_float_market_cap_yuan=5910859694.27,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,40
+2026-06-30,40,厨卫电器,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,40
+2026-06-30,40,厨卫电器,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=40; risk_flags=题材独苗、数据不足、容量不足、题材不纯,40,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,41,航空装备,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,40
+2026-06-30,41,航空装备,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,40
+2026-06-30,41,航空装备,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.002976; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,40
+2026-06-30,41,航空装备,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,40
+2026-06-30,41,航空装备,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=550818128.0; median_amount_yuan=550818128.0; median_float_market_cap_yuan=11042827326.15,8,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额较好，可支持短线参与,40
+2026-06-30,41,航空装备,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,40
+2026-06-30,41,航空装备,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=40; risk_flags=题材独苗、封单偏弱、数据不足、容量不足、题材不纯,40,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,42,工业金属,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,39
+2026-06-30,42,工业金属,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,39
+2026-06-30,42,工业金属,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.00426; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,39
+2026-06-30,42,工业金属,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=1.31; theme_high_board_negative_count=0,15,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率或平均溢价仍为正向,39
+2026-06-30,42,工业金属,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=212349655.0; median_amount_yuan=212349655.0; median_float_market_cap_yuan=5262543000.0,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,39
+2026-06-30,42,工业金属,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,39
+2026-06-30,42,工业金属,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=39; risk_flags=题材独苗、持续性不足、容量不足、题材不纯,39,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,43,装修装饰,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,39
+2026-06-30,43,装修装饰,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,39
+2026-06-30,43,装修装饰,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.010683; failed_pool_count=1,13,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板少且封单/流通市值比例充足；同题材存在炸板样本,39
+2026-06-30,43,装修装饰,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,39
+2026-06-30,43,装修装饰,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=134434479.0; median_amount_yuan=134434479.0; median_float_market_cap_yuan=1605108505.0,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,39
+2026-06-30,43,装修装饰,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,39
+2026-06-30,43,装修装饰,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=39; risk_flags=题材独苗、炸板偏多、数据不足、容量不足、题材不纯,39,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,44,光伏设备,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,38
+2026-06-30,44,光伏设备,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,38
+2026-06-30,44,光伏设备,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.008632; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,38
+2026-06-30,44,光伏设备,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,38
+2026-06-30,44,光伏设备,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=315616208.0; median_amount_yuan=315616208.0; median_float_market_cap_yuan=5354885384.64,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,38
+2026-06-30,44,光伏设备,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,38
+2026-06-30,44,光伏设备,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=38; risk_flags=题材独苗、数据不足、容量不足、题材不纯,38,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,45,工程咨询,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,38
+2026-06-30,45,工程咨询,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,38
+2026-06-30,45,工程咨询,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.005186; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,38
+2026-06-30,45,工程咨询,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,38
+2026-06-30,45,工程咨询,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=109583990.0; median_amount_yuan=109583990.0; median_float_market_cap_yuan=6247615160.0,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,38
+2026-06-30,45,工程咨询,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,38
+2026-06-30,45,工程咨询,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=38; risk_flags=题材独苗、数据不足、容量不足、题材不纯,38,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,46,电机Ⅱ,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,38
+2026-06-30,46,电机Ⅱ,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,38
+2026-06-30,46,电机Ⅱ,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.002389; failed_pool_count=1,6,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住；同题材存在炸板样本,38
+2026-06-30,46,电机Ⅱ,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,38
+2026-06-30,46,电机Ⅱ,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=730043632.0; median_amount_yuan=730043632.0; median_float_market_cap_yuan=25518321900.0,8,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额较好，可支持短线参与,38
+2026-06-30,46,电机Ⅱ,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,38
+2026-06-30,46,电机Ⅱ,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=38; risk_flags=题材独苗、炸板偏多、封单偏弱、数据不足、容量不足、题材不纯,38,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,47,贵金属,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,38
+2026-06-30,47,贵金属,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,38
+2026-06-30,47,贵金属,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.01653; failed_pool_count=0,15,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,开板少且封单/流通市值比例充足,38
+2026-06-30,47,贵金属,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=-2.52; theme_high_board_negative_count=0,5,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率低且平均溢价偏弱,38
+2026-06-30,47,贵金属,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=172589017.0; median_amount_yuan=172589017.0; median_float_market_cap_yuan=15401147892.9,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,38
+2026-06-30,47,贵金属,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,38
+2026-06-30,47,贵金属,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=38; risk_flags=题材独苗、持续性不足、容量不足、题材不纯,38,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,48,自动化设,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,37
+2026-06-30,48,自动化设,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,37
+2026-06-30,48,自动化设,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.004867; failed_pool_count=1,6,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住；同题材存在炸板样本,37
+2026-06-30,48,自动化设,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=2; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=-3.0; theme_high_board_negative_count=0,5,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率低且平均溢价偏弱,37
+2026-06-30,48,自动化设,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=2452028784.0; median_amount_yuan=2452028784.0; median_float_market_cap_yuan=29207164763.24,10,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,题材成交额充足，具备容量,37
+2026-06-30,48,自动化设,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,37
+2026-06-30,48,自动化设,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=37; risk_flags=题材独苗、炸板偏多、持续性不足、题材不纯,37,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,49,农产品加,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,36
+2026-06-30,49,农产品加,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,36
+2026-06-30,49,农产品加,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.002963; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,36
+2026-06-30,49,农产品加,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,36
+2026-06-30,49,农产品加,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=469931984.0; median_amount_yuan=469931984.0; median_float_market_cap_yuan=26371998651.24,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,36
+2026-06-30,49,农产品加,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,36
+2026-06-30,49,农产品加,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=36; risk_flags=题材独苗、封单偏弱、数据不足、容量不足、题材不纯,36,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,50,玻璃玻纤,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=2,8,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内涨停数为2，仍需观察扩散,36
+2026-06-30,50,玻璃玻纤,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=2; late_board_ratio=0.5,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,36
+2026-06-30,50,玻璃玻纤,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.006078; failed_pool_count=1,10,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认；同题材存在炸板样本,36
+2026-06-30,50,玻璃玻纤,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=1; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=-4.5; theme_high_board_negative_count=0,5,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率低且平均溢价偏弱,36
+2026-06-30,50,玻璃玻纤,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=680883578.0; median_amount_yuan=340441789.0; median_float_market_cap_yuan=7439294076.57,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,36
+2026-06-30,50,玻璃玻纤,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,36
+2026-06-30,50,玻璃玻纤,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=36; risk_flags=后排为主、持续性不足、容量不足、题材不纯,36,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,51,航天装备,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,36
+2026-06-30,51,航天装备,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,36
+2026-06-30,51,航天装备,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.002623; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,36
+2026-06-30,51,航天装备,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,36
+2026-06-30,51,航天装备,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=388216544.0; median_amount_yuan=388216544.0; median_float_market_cap_yuan=9874650687.88,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,36
+2026-06-30,51,航天装备,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,36
+2026-06-30,51,航天装备,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=36; risk_flags=题材独苗、封单偏弱、数据不足、容量不足、题材不纯,36,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,52,黑色家电,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,36
+2026-06-30,52,黑色家电,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,36
+2026-06-30,52,黑色家电,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.00441; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,36
+2026-06-30,52,黑色家电,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,36
+2026-06-30,52,黑色家电,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=279943744.0; median_amount_yuan=279943744.0; median_float_market_cap_yuan=13146627770.42,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,36
+2026-06-30,52,黑色家电,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,36
+2026-06-30,52,黑色家电,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=36; risk_flags=题材独苗、数据不足、容量不足、题材不纯,36,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,53,电池,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,35
+2026-06-30,53,电池,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=1; first_board_count=1; late_board_ratio=0.0,8,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,有涨停表现但前排梯队不够清晰,35
+2026-06-30,53,电池,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=1.0; seal_amount_to_float_mcap=0.014544; failed_pool_count=0,12,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,封板质量较好，有一定封单确认,35
+2026-06-30,53,电池,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=2; theme_promotion_rate_pct=0.0; theme_avg_next_day_premium_pct=-2.6; theme_high_board_negative_count=0,5,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,晋级率低且平均溢价偏弱,35
+2026-06-30,53,电池,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=259722659.0; median_amount_yuan=259722659.0; median_float_market_cap_yuan=7971329941.62,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,35
+2026-06-30,53,电池,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,35
+2026-06-30,53,电池,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=35; risk_flags=题材独苗、持续性不足、容量不足、题材不纯,35,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block
+2026-06-30,54,纺织制造,component,heat,热度扩散,题材内涨停数量和扩散强度,limit_up_count=1,3,25,>=8:25；5-7:20；3-4:15；2:8；1:3,题材内只有1只涨停，属于独苗,34
+2026-06-30,54,纺织制造,component,leadership,前排梯队,最早封板、连板高度和梯队完整度,max_consecutive_boards=1; front_row_count=0; first_board_count=1; late_board_ratio=1.0,6,20,3板+且前排充足:20；2板+且有首板:16；首板前排:12；后排为主:6,多数涨停偏后排，梯队一般,34
+2026-06-30,54,纺织制造,component,limit_quality,封板质量,封单金额、开板次数和同题材炸板压力,avg_failed_open_count=0.0; seal_amount_to_float_mcap=0.00478; failed_pool_count=0,8,15,开板少且封单强:15；质量较好:12；有分歧回封:8；开板偏多:4；炸板样本扣分,存在分歧但最终封住,34
+2026-06-30,54,纺织制造,component,continuity,持续反馈,昨日同题材涨停股今日晋级率、平均溢价和高位负反馈,previous_sample_count=0; theme_promotion_rate_pct=None; theme_avg_next_day_premium_pct=None; theme_high_board_negative_count=0,10,20,晋级率>=40且平均溢价>=3:20；晋级率>=25或溢价为正:15；反馈偏弱:10/5；高位负反馈:1,没有昨日同题材反馈样本，按中性分处理,34
+2026-06-30,54,纺织制造,component,capacity,容量流动性,题材内成交额、流通市值和资金容量,total_amount_yuan=103532376.0; median_amount_yuan=103532376.0; median_float_market_cap_yuan=5741217850.0,2,10,总成交>=200亿或中位成交>=10亿:10；>=80亿或>=5亿:8；>=20亿:5；否则2,成交额偏小，容量不足,34
+2026-06-30,54,纺织制造,component,consensus,题材一致性,题材标签、概念归属和行业聚合是否互相印证,consensus_source=industry_fallback,5,10,第一版仅行业fallback，按中性偏保守5分,第一版仅使用行业字段聚合，题材一致性按中性偏保守处理,34
+2026-06-30,54,纺织制造,decision,theme_status,题材状态,结合总分、周期阈值和风险标记后的题材入选状态,score=34; risk_flags=题材独苗、数据不足、容量不足、题材不纯,34,100,按市场周期动态阈值判定 pass/watch/block，并根据题材风险降级,status=block,block

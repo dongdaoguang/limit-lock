@@ -24,6 +24,7 @@ from limit_lock.market_cycle_job import (
     summarize_index_turnover_snapshot,
     summarize_market_breadth_snapshot,
 )
+from limit_lock.output_paths import market_cycle_output_dir
 
 
 class MarketCycleJobTest(unittest.TestCase):
@@ -173,8 +174,8 @@ class MarketCycleJobTest(unittest.TestCase):
 
     def test_loads_local_index_turnover_snapshot_csv(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-            snapshot_dir = Path(temp_dir) / "market_cycle_20260629"
-            snapshot_dir.mkdir()
+            snapshot_dir = market_cycle_output_dir(temp_dir, "2026-06-29")
+            snapshot_dir.mkdir(parents=True)
             (snapshot_dir / "index_turnover_snapshot.csv").write_text(
                 "trade_date,index_symbol,amount_yuan,change_pct\n"
                 "2026-06-29,sh000001,1000000000000,1.1\n"
@@ -190,8 +191,8 @@ class MarketCycleJobTest(unittest.TestCase):
 
     def test_finds_local_previous_index_turnover_snapshot(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-            snapshot_dir = Path(temp_dir) / "market_cycle_20260629"
-            snapshot_dir.mkdir()
+            snapshot_dir = market_cycle_output_dir(temp_dir, "2026-06-29")
+            snapshot_dir.mkdir(parents=True)
             (snapshot_dir / "index_turnover_snapshot.csv").write_text(
                 "trade_date,index_symbol,amount_yuan,change_pct\n"
                 "2026-06-29,sh000001,1000000000000,1.1\n"
@@ -207,8 +208,8 @@ class MarketCycleJobTest(unittest.TestCase):
 
     def test_loads_local_market_breadth_snapshot_csv(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-            snapshot_dir = Path(temp_dir) / "market_cycle_20260630"
-            snapshot_dir.mkdir()
+            snapshot_dir = market_cycle_output_dir(temp_dir, "2026-06-30")
+            snapshot_dir.mkdir(parents=True)
             (snapshot_dir / "market_breadth_snapshot.csv").write_text(
                 "trade_date,sequence,code,name,market_segment,latest_price,change_pct,change_amount,volume,"
                 "amount_yuan,turnover_pct,open,high,low,previous_close,float_market_cap_yuan,"
@@ -339,8 +340,8 @@ class MarketCycleJobTest(unittest.TestCase):
                 raise AssertionError("fetch_all_a_snapshot should be skipped")
 
         with tempfile.TemporaryDirectory() as temp_dir:
-            output_dir = Path(temp_dir) / "market_cycle_20260630"
-            output_dir.mkdir()
+            output_dir = market_cycle_output_dir(temp_dir, "2026-06-30")
+            output_dir.mkdir(parents=True)
             (output_dir / "market_breadth_snapshot.csv").write_text(
                 "trade_date,sequence,code,name,market_segment,latest_price,change_pct,change_amount,volume,"
                 "amount_yuan,turnover_pct,open,high,low,previous_close,float_market_cap_yuan,"
@@ -354,6 +355,7 @@ class MarketCycleJobTest(unittest.TestCase):
 
             payloads = DailyMarketCycleJob(fetcher=fetcher)._collect_market_breadth_payload(
                 "2026-06-30",
+                Path(temp_dir),
                 output_dir,
             )
 
@@ -383,8 +385,8 @@ class MarketCycleJobTest(unittest.TestCase):
                 }
 
         with tempfile.TemporaryDirectory() as temp_dir:
-            output_dir = Path(temp_dir) / "market_cycle_20260630"
-            output_dir.mkdir()
+            output_dir = market_cycle_output_dir(temp_dir, "2026-06-30")
+            output_dir.mkdir(parents=True)
             (output_dir / "market_breadth_snapshot.csv").write_text(
                 "trade_date,sequence,code,name,market_segment,latest_price,change_pct,change_amount,volume,"
                 "amount_yuan,turnover_pct,open,high,low,previous_close,float_market_cap_yuan,"
@@ -399,7 +401,7 @@ class MarketCycleJobTest(unittest.TestCase):
             payloads = DailyMarketCycleJob(
                 fetcher=fetcher,
                 refresh_market_snapshot=True,
-            )._collect_market_breadth_payload("2026-06-30", output_dir)
+            )._collect_market_breadth_payload("2026-06-30", Path(temp_dir), output_dir)
 
             self.assertTrue(fetcher.snapshot_called)
             self.assertEqual(payloads["all_a_snapshot"]["source"], "fake_realtime_quote")
@@ -441,19 +443,19 @@ class MarketCycleJobTest(unittest.TestCase):
                 raise AssertionError("fetch_index_klines should be skipped")
 
         with tempfile.TemporaryDirectory() as temp_dir:
-            previous_dir = Path(temp_dir) / "market_cycle_20260629"
-            previous_dir.mkdir()
+            previous_dir = market_cycle_output_dir(temp_dir, "2026-06-29")
+            previous_dir.mkdir(parents=True)
             (previous_dir / "index_turnover_snapshot.csv").write_text(
                 "trade_date,index_symbol,amount_yuan,change_pct\n"
                 "2026-06-29,sh000001,1000000000000,1.1\n"
                 "2026-06-29,sz399001,2000000000000,0.2\n",
                 encoding="utf-8",
             )
-            output_dir = Path(temp_dir) / "market_cycle_20260630"
-            output_dir.mkdir()
+            output_dir = market_cycle_output_dir(temp_dir, "2026-06-30")
+            output_dir.mkdir(parents=True)
             fetcher = FakeFetcher()
 
-            payloads = DailyMarketCycleJob(fetcher=fetcher)._collect_payloads("2026-06-30", output_dir)
+            payloads = DailyMarketCycleJob(fetcher=fetcher)._collect_payloads("2026-06-30", Path(temp_dir), output_dir)
 
         self.assertFalse(fetcher.index_klines_called)
         self.assertEqual(payloads["previous_index_turnover_snapshot"]["trade_date"], "2026-06-29")

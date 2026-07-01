@@ -1,0 +1,43 @@
+{
+  "advancers": 2453,
+  "avg_next_day_premium_pct": 2.08,
+  "decliners": 554,
+  "failed_limit_up_count": 23,
+  "high_board_negative_count": 0,
+  "highest_consecutive_boards": 3,
+  "index_change_pct": -1.86,
+  "limit_down_count": 12,
+  "limit_up_count": 113,
+  "market_turnover_yi": 17445.53,
+  "metadata": {
+    "data_quality": {
+      "all_a_snapshot_rows": 5528,
+      "date_matches_request": true,
+      "detected_limit_down_closed_rows": 16,
+      "detected_limit_down_rows": 34,
+      "failed_limit_pool_available": true,
+      "failed_limit_pool_rows": 26,
+      "limit_down_pool_rows": 5,
+      "limit_pool_available": true,
+      "limit_pool_rows": 140,
+      "previous_index_turnover_local_available": false,
+      "previous_index_turnover_rows": 0,
+      "previous_premium_sample_size": 89,
+      "snapshot_fallback_used": false
+    },
+    "limit_down_detected_closed_count": 8,
+    "limit_down_detected_from_snapshot_count": 13,
+    "limit_down_merged_count": 12,
+    "limit_down_pool_count": 5,
+    "previous_limit_up_count": 89,
+    "previous_market_turnover_source": null,
+    "previous_trade_date": "2026-06-29",
+    "requested_trade_date": "2026-06-30",
+    "snapshot_main_board_count": 3037,
+    "source": "eastmoney_public_endpoints",
+    "universe": "main_board_10cm_ex_st"
+  },
+  "previous_market_turnover_yi": 18526.78,
+  "promotion_rate_pct": 21.35,
+  "trade_date": "2026-06-30"
+}

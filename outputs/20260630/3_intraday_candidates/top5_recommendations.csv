@@ -1,0 +1,6 @@
+﻿trade_date,candidate_rank,candidate_status,code,name,theme_name,candidate_score,close_limit_probability,touch_limit_probability,promotion_probability,preliminary_score,kline_score,stock_role,kline_cycle_phase
+2026-06-30,1,core,003043,华亚智能,半导体,76.3,33.14,44.14,33.14,88.0,62.0,theme_leader,high_extension
+2026-06-30,2,watch,603991,领先股份,半导体,73.7,30.86,39.86,28.86,71.0,77.0,capacity_core,healthy_divergence
+2026-06-30,3,watch,002119,康强电子,半导体,70.1,16.15,34.15,16.15,71.0,69.0,capacity_core,high_extension
+2026-06-30,4,watch,603950,长源东谷,汽车零部,69.7,31.54,34.54,31.54,67.0,73.0,theme_leader,main_rising
+2026-06-30,5,watch,600641,先导基电,半导体,67.85,12.87,30.87,12.87,71.0,64.0,capacity_core,high_extension

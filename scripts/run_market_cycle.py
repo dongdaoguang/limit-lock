@@ -9,7 +9,8 @@ import logging
 from pathlib import Path
 import sys
 
-from limit_lock.market_cycle_job import DailyMarketCycleJob, compact_date, normalize_trade_date
+from limit_lock.market_cycle_job import DailyMarketCycleJob, normalize_trade_date
+from limit_lock.output_paths import market_cycle_output_dir
 
 
 class ConsoleLogFormatter(logging.Formatter):
@@ -81,7 +82,7 @@ def main() -> None:
     args = parser.parse_args()
 
     trade_date = normalize_trade_date(args.date)
-    output_dir = Path(args.output_root) / f"market_cycle_{compact_date(trade_date)}"
+    output_dir = market_cycle_output_dir(args.output_root, trade_date)
     logger, log_file = configure_logging(output_dir, args.log_level)
     output = DailyMarketCycleJob(
         logger=logger,

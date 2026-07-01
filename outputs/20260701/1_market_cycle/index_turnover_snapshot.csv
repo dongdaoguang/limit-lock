@@ -1,0 +1,3 @@
+﻿trade_date,sequence,index_symbol,index_code,name,latest_price,change_pct,change_amount,open,high,low,previous_close,volume,amount_yuan,amount_yi,timestamp,source
+2026-07-01,1,sh000001,000001,上证指数,4112.45,0.44,18.05,4090.76,4143.31,4087.54,4094.4,672331791.0,1698487570000.0,16984.88,20260701161419,tencent_index_quote
+2026-07-01,2,sz399001,399001,深证成指,16119.17,-0.53,-86.39,16226.97,16332.48,15988.42,16205.56,873614867.0,1961516090000.0,19615.16,20260701161424,tencent_index_quote
