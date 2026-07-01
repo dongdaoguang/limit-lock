@@ -1,0 +1,17 @@
+{
+  "csv_files": {
+    "failed_limit_up": "outputs/market_cycle_20260629/failed_limit_up_pool.csv",
+    "index_turnover_snapshot": "outputs/market_cycle_20260629/index_turnover_snapshot.csv",
+    "limit_down": "outputs/market_cycle_20260629/limit_down_pool.csv",
+    "limit_down_detected_from_snapshot": "outputs/market_cycle_20260629/limit_down_detected_from_snapshot.csv",
+    "limit_up": "outputs/market_cycle_20260629/limit_up_pool.csv",
+    "market_breadth_snapshot": "outputs/market_cycle_20260629/market_breadth_snapshot.csv",
+    "market_cycle_decision_trace": "outputs/market_cycle_20260629/market_cycle_decision_trace.csv",
+    "previous_limit_feedback": "outputs/market_cycle_20260629/previous_limit_feedback.csv"
+  },
+  "input_file": "outputs/market_cycle_20260629/input.json",
+  "log_file": "outputs/market_cycle_20260629/run_market_cycle.log",
+  "output_dir": "outputs/market_cycle_20260629",
+  "result_file": "outputs/market_cycle_20260629/result.json",
+  "trade_date": "2026-06-29"
+}
