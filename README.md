@@ -1,6 +1,6 @@
 # Limit Lock 打板策略工具说明
 
-本项目按“市场周期 -> 题材板块 -> 候选股票池”的顺序生成次日打板候选，并在候选股票池阶段对初筛股票现场生成 K 线复评。
+本项目按“市场周期 -> 候选股票池”的顺序生成次日打板候选，并在候选股票池阶段对初筛股票现场生成 K 线复评。题材板块选择模块已从主策略路径移除，候选股票池只使用市场周期闸门和当日涨停池自动聚合的同方向上下文。
 
 ## 输出目录
 
@@ -10,7 +10,6 @@
 outputs/
   20260630/
     1_market_cycle/
-    2_theme_selection/
     3_intraday_candidates/
     3_1_stock_kline_analysis/
     4_candidate_validation/
@@ -25,17 +24,23 @@ outputs/
 
 ```bash
 PYTHONPATH=src python3 scripts/run_market_cycle.py --date 2026-06-30 --output-root outputs
-PYTHONPATH=src python3 scripts/run_theme_selection.py --date 2026-06-30 --output-root outputs
 PYTHONPATH=src python3 scripts/run_intraday_candidates.py --date 2026-06-30 --output-root outputs
 PYTHONPATH=src python3 scripts/run_candidate_validation.py --selection-date 2026-06-30 --validation-date 2026-07-01 --output-root outputs
 ```
 
+连板晋级率统计可以随时增量更新：
+
+```bash
+PYTHONPATH=src python3 scripts/update_promotion_stats.py --output-root outputs
+```
+
+默认写入 `outputs/limit_up_promotion_stats.csv`，重复执行会按交易日覆盖更新，不会重复追加。
+
 推荐顺序：
 
 1. 先跑市场周期工具，生成涨停池、跌停池、炸板池、市场宽度等基础数据。
-2. 再跑题材板块工具，从市场周期产物中筛选可交易题材。
-3. 最后跑候选股票池工具：脚本会自动准备候选股票 K 线缓存，先初筛，再对初筛 shortlist 现场生成 K 线复评，最后合成最终候选池。
-4. 第二个交易日跑市场周期工具后，可以跑验证工具，检查上一交易日推荐股票是否封板以及封板质量。
+2. 再跑候选股票池工具：脚本会自动准备候选股票 K 线缓存，先初筛，再对初筛 shortlist 现场生成 K 线复评，最后合成最终候选池。
+3. 第二个交易日跑市场周期工具后，可以跑验证工具，检查上一交易日推荐股票是否封板以及封板质量。
 
 ## 1. 市场周期工具
 
@@ -82,50 +87,9 @@ market_cycle_decision_trace.csv
 
 下游依赖：
 
-- 题材板块工具会读取 `result.json` 和多个 CSV 数据包。
-- 候选股票池工具会读取涨停池、炸板池、负反馈、跌停池等文件。
+- 候选股票池工具会读取 `result.json`、涨停池、炸板池、负反馈、跌停池等文件。
 
-## 2. 题材板块工具
-
-脚本：
-
-```bash
-PYTHONPATH=src python3 scripts/run_theme_selection.py --date 2026-06-30 --output-root outputs
-```
-
-前置条件：
-
-```text
-outputs/20260630/1_market_cycle/result.json
-outputs/20260630/1_market_cycle/limit_up_pool.csv
-```
-
-作用：
-
-- 根据涨停池聚合题材。
-- 对题材热度、梯队、封板质量、持续反馈、容量、题材一致性打分。
-- 输出 pass/watch/block 三类题材。
-
-主要输出目录：
-
-```text
-outputs/20260630/2_theme_selection/
-```
-
-关键文件：
-
-```text
-result.json
-manifest.json
-theme_candidates.csv
-theme_selection_decision_trace.csv
-```
-
-下游依赖：
-
-- 候选股票池工具读取 `result.json`，作为个股初筛的题材上下文。
-
-## 3. 候选股票池工具
+## 2. 候选股票池工具
 
 候选股票池工具会自动准备原始 K 线缓存，再生成最终候选池。
 
@@ -140,14 +104,13 @@ PYTHONPATH=src python3 scripts/run_intraday_candidates.py --date 2026-06-30 --ou
 ```text
 outputs/20260630/1_market_cycle/result.json
 outputs/20260630/1_market_cycle/limit_up_pool.csv
-outputs/20260630/2_theme_selection/result.json
 ```
 
 如果 `outputs/20260630/kline_cache/all_candidate_kline.csv` 不存在，脚本会自动调用 mootdx 抓取候选股票日 K 线，并写入 `outputs/20260630/kline_cache/`。
 
 作用：
 
-- 第一阶段：只用市场周期、题材状态、个股地位、封板质量做初筛。
+- 第一阶段：只用市场周期、同方向强度、个股地位、封板质量做初筛。
 - 第二阶段：对初筛 shortlist 从原始 K 线 CSV 现场生成 K 线复评。
 - 第三阶段：合成最终分数、候选等级和次日封板概率。
 
@@ -192,7 +155,7 @@ outputs/20260630/3_1_stock_kline_analysis/stock_kline_analysis_decision_trace.cs
 - 默认情况下，候选股票池会自动补齐原始 K 线缓存；传入 `--kline-csv` 时则使用指定文件。
 - K 线复评一定是在候选初筛后，根据 shortlist 现场生成。
 
-## 4. 候选验证工具
+## 3. 候选验证工具
 
 候选验证工具用于把 T 日输出的前 5 只推荐股，与 T+1 日真实涨停、炸板、市场快照数据对齐，验证“是否封板”和“封板质量怎么样”。
 
@@ -214,7 +177,7 @@ PYTHONPATH=src python3 scripts/run_candidate_validation.py \
 
 实际使用顺序：
 
-1. T 日收盘后，依次运行市场周期、题材板块、候选股票池工具，生成 `top5_recommendations.csv`。
+1. T 日收盘后，依次运行市场周期、候选股票池工具，生成 `top5_recommendations.csv`。
 2. T+1 日收盘后，先运行 T+1 日市场周期工具，生成当天涨停池、炸板池和全市场快照。
 3. 再运行候选验证工具，用 T 日推荐列表和 T+1 日真实数据生成验证结果。
 

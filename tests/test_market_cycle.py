@@ -24,7 +24,7 @@ class MarketCycleAnalyzerTest(unittest.TestCase):
         self.assertEqual(result.regime, "主升")
         self.assertTrue(result.allow_trade)
         self.assertEqual(result.status, "pass")
-        self.assertIn("theme_selection", result.next_context["preferred_next_modules"])
+        self.assertIn("intraday_candidates", result.next_context["preferred_next_modules"])
 
     def test_recession_blocks_trading(self):
         result = MarketCycleAnalyzer().analyze(
@@ -52,4 +52,3 @@ class MarketCycleAnalyzerTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

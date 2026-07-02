@@ -9,10 +9,10 @@
     "attack_level": "轻仓试错",
     "blocked_reasons": [],
     "data_quality": {
-      "all_a_snapshot_rows": 5528,
+      "all_a_snapshot_rows": 4000,
       "date_matches_request": true,
-      "detected_limit_down_closed_rows": 16,
-      "detected_limit_down_rows": 34,
+      "detected_limit_down_closed_rows": 11,
+      "detected_limit_down_rows": 27,
       "failed_limit_pool_available": true,
       "failed_limit_pool_rows": 38,
       "limit_down_pool_rows": 38,
@@ -20,14 +20,14 @@
       "limit_pool_rows": 107,
       "previous_index_turnover_local_available": false,
       "previous_index_turnover_rows": 0,
-      "previous_premium_sample_size": 52,
+      "previous_premium_sample_size": 33,
       "snapshot_fallback_used": false
     },
     "market_regime": "混沌",
-    "market_score": 56,
+    "market_score": 61,
     "max_position_pct": 0.08,
     "preferred_next_modules": [
-      "theme_selection"
+      "intraday_candidates"
     ],
     "risk_flags": [
       "跌停家数偏高",
@@ -40,33 +40,33 @@
     "跌停家数偏高",
     "晋级率偏低"
   ],
-  "score": 56,
+  "score": 61,
   "signals": {
-    "avg_next_day_premium_pct": -0.16,
-    "breadth_ratio": 0.8158,
+    "avg_next_day_premium_pct": 0.39,
+    "breadth_ratio": 0.8329,
     "component_scores": {
       "breadth": 10,
       "height": 7,
       "index": 6,
       "limit_up_heat": 17,
-      "premium": 5,
+      "premium": 9,
       "risk_pressure": 6,
-      "turnover": 5
+      "turnover": 6
     },
     "failed_limit_up_count": 33,
     "failed_rate_pct": 27.05,
     "high_board_negative_count": 2,
     "highest_consecutive_boards": 3,
     "index_change_pct": 0.1,
-    "limit_down_count": 44,
+    "limit_down_count": 41,
     "limit_up_count": 89,
-    "market_turnover_yi": 36600.04,
+    "market_turnover_yi": 18526.78,
     "metadata": {
       "data_quality": {
-        "all_a_snapshot_rows": 5528,
+        "all_a_snapshot_rows": 4000,
         "date_matches_request": true,
-        "detected_limit_down_closed_rows": 16,
-        "detected_limit_down_rows": 34,
+        "detected_limit_down_closed_rows": 11,
+        "detected_limit_down_rows": 27,
         "failed_limit_pool_available": true,
         "failed_limit_pool_rows": 38,
         "limit_down_pool_rows": 38,
@@ -74,25 +74,25 @@
         "limit_pool_rows": 107,
         "previous_index_turnover_local_available": false,
         "previous_index_turnover_rows": 0,
-        "previous_premium_sample_size": 52,
+        "previous_premium_sample_size": 33,
         "snapshot_fallback_used": false
       },
-      "limit_down_detected_closed_count": 8,
-      "limit_down_detected_from_snapshot_count": 13,
-      "limit_down_merged_count": 44,
+      "limit_down_detected_closed_count": 5,
+      "limit_down_detected_from_snapshot_count": 9,
+      "limit_down_merged_count": 41,
       "limit_down_pool_count": 36,
       "previous_limit_up_count": 52,
       "previous_market_turnover_source": null,
       "previous_trade_date": "2026-06-26",
       "requested_trade_date": "2026-06-29",
-      "snapshot_main_board_count": 3037,
+      "snapshot_main_board_count": 2156,
       "source": "eastmoney_public_endpoints",
       "universe": "main_board_10cm_ex_st"
     },
     "promotion_rate_pct": 15.38,
-    "turnover_change_pct": null
+    "turnover_change_pct": -4.13
   },
   "status": "watch",
-  "summary": "市场周期为混沌，评分56.0，建议轻仓试错，风险：跌停家数偏高、晋级率偏低。",
+  "summary": "市场周期为混沌，评分61.0，建议轻仓试错，风险：跌停家数偏高、晋级率偏低。",
   "trade_date": "2026-06-29"
 }

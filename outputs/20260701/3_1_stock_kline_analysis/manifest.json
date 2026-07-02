@@ -1,5 +1,5 @@
 {
-  "analysis_count": 51,
+  "analysis_count": 75,
   "csv_files": {
     "stock_kline_analysis": "outputs/20260701/3_1_stock_kline_analysis/stock_kline_analysis.csv",
     "stock_kline_analysis_decision_trace": "outputs/20260701/3_1_stock_kline_analysis/stock_kline_analysis_decision_trace.csv"
@@ -7,7 +7,7 @@
   "input_file": "outputs/20260701/3_1_stock_kline_analysis/input.json",
   "output_dir": "outputs/20260701/3_1_stock_kline_analysis",
   "result_file": "outputs/20260701/3_1_stock_kline_analysis/result.json",
-  "shortlist_count": 51,
+  "shortlist_count": 75,
   "source": "generated_after_preliminary_screen",
   "source_files": {
     "failed_limit_up_csv": "outputs/20260701/1_market_cycle/failed_limit_up_pool.csv",

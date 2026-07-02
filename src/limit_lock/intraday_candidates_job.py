@@ -19,7 +19,6 @@ from .output_paths import (
     kline_cache_output_dir,
     market_cycle_output_dir,
     stock_kline_analysis_output_dir,
-    theme_selection_output_dir,
 )
 from .stock_kline_analysis import StockKlineAnalysisAnalyzer
 from .stock_kline_analysis_job import (
@@ -121,10 +120,10 @@ COMPONENT_DEFINITIONS = {
         "inputs": ["market_regime", "attack_level", "market_risk_flags"],
     },
     "theme_context": {
-        "name": "题材环境",
-        "meaning": "题材排名、状态、强度和题材风险",
+        "name": "同方向环境",
+        "meaning": "由当日涨停池按行业自动聚合的同方向强度、排序和风险",
         "max_score": 30,
-        "rule": "排名第1且高分:30；前三pass:26；pass:22；watch:8-14；block:0",
+        "rule": "同方向强度排名第1且高分:30；前三:26；其他活跃方向:22；独苗等风险扣分",
         "inputs": ["theme_name", "theme_rank", "theme_status", "theme_score"],
     },
     "stock_position": {
@@ -384,20 +383,14 @@ class DailyIntradayCandidatesJob:
 def load_intraday_candidates_input(output_root: str | Path, trade_date: str) -> IntradayCandidatesInput:
     output_root = Path(output_root)
     market_cycle_dir = market_cycle_output_dir(output_root, trade_date)
-    theme_selection_dir = theme_selection_output_dir(output_root, trade_date)
     market_result_path = market_cycle_dir / "result.json"
-    theme_result_path = theme_selection_dir / "result.json"
 
     if not market_result_path.exists():
         raise FileNotFoundError(f"market cycle result not found: {market_result_path}")
-    if not theme_result_path.exists():
-        raise FileNotFoundError(f"theme selection result not found: {theme_result_path}")
 
     market_result = read_json(market_result_path)
-    theme_result = read_json(theme_result_path)
     source_files = {
         "market_cycle_result": str(market_result_path),
-        "theme_selection_result": str(theme_result_path),
         "limit_up_pool": str(market_cycle_dir / "limit_up_pool.csv"),
         "previous_limit_feedback": str(market_cycle_dir / "previous_limit_feedback.csv"),
         "failed_limit_up_pool": str(market_cycle_dir / "failed_limit_up_pool.csv"),
@@ -409,7 +402,7 @@ def load_intraday_candidates_input(output_root: str | Path, trade_date: str) -> 
     return IntradayCandidatesInput(
         trade_date=trade_date,
         market_context=market_result.get("next_context") or {},
-        theme_context=theme_result,
+        theme_context={},
         limit_up_rows=read_csv_required(Path(source_files["limit_up_pool"])),
         previous_feedback_rows=read_csv_optional(Path(source_files["previous_limit_feedback"])),
         failed_limit_up_rows=read_csv_optional(Path(source_files["failed_limit_up_pool"])),
@@ -419,7 +412,7 @@ def load_intraday_candidates_input(output_root: str | Path, trade_date: str) -> 
         kline_analysis_by_code={},
         use_kline_score=False,
         metadata={
-            "source": "upstream_module_outputs",
+            "source": "market_cycle_outputs",
             "source_files": source_files,
             "kline_review_source": "not_loaded_precomputed",
         },
@@ -489,7 +482,6 @@ def select_kline_review_shortlist(result: IntradayCandidatesResult) -> list[str]
         if "非主板10cm" in risk_flags:
             continue
         preliminary_score = float(item.get("preliminary_score") or 0.0)
-        theme_rank = safe_int(item.get("theme_rank"), 99)
         role = str(item.get("stock_role") or "")
         status = str(item.get("candidate_status") or "")
 
@@ -497,18 +489,10 @@ def select_kline_review_shortlist(result: IntradayCandidatesResult) -> list[str]
             status in {"core", "watch"}
             or preliminary_score >= 60
             or role in {"theme_leader", "height_leader", "front_runner"}
-            or (theme_rank <= 3 and preliminary_score >= 55)
         )
         if needs_review:
             selected.append(code)
     return selected
-
-
-def safe_int(value: Any, default: int = 0) -> int:
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return default
 
 
 def save_candidates_csv(output_dir: Path, result: IntradayCandidatesResult) -> str:

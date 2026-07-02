@@ -3,13 +3,14 @@
     "candidates": "outputs/20260629/3_intraday_candidates/candidates.csv",
     "intraday_candidates_decision_trace": "outputs/20260629/3_intraday_candidates/intraday_candidates_decision_trace.csv",
     "stock_kline_analysis": "outputs/20260629/3_1_stock_kline_analysis/stock_kline_analysis.csv",
-    "stock_kline_analysis_decision_trace": "outputs/20260629/3_1_stock_kline_analysis/stock_kline_analysis_decision_trace.csv"
+    "stock_kline_analysis_decision_trace": "outputs/20260629/3_1_stock_kline_analysis/stock_kline_analysis_decision_trace.csv",
+    "top5_recommendations": "outputs/20260629/3_intraday_candidates/top5_recommendations.csv"
   },
   "input_file": "outputs/20260629/3_intraday_candidates/input.json",
   "kline_review": {
-    "analysis_count": 40,
+    "analysis_count": 55,
     "kline_csv": "outputs/20260629/kline_cache/all_candidate_kline.csv",
-    "shortlist_count": 40,
+    "shortlist_count": 55,
     "source": "generated_after_preliminary_screen"
   },
   "output_dir": "outputs/20260629/3_intraday_candidates",
@@ -25,8 +26,7 @@
     "limit_up_pool": "outputs/20260629/1_market_cycle/limit_up_pool.csv",
     "market_breadth_snapshot": "outputs/20260629/1_market_cycle/market_breadth_snapshot.csv",
     "market_cycle_result": "outputs/20260629/1_market_cycle/result.json",
-    "previous_limit_feedback": "outputs/20260629/1_market_cycle/previous_limit_feedback.csv",
-    "theme_selection_result": "outputs/20260629/2_theme_selection/result.json"
+    "previous_limit_feedback": "outputs/20260629/1_market_cycle/previous_limit_feedback.csv"
   },
   "trade_date": "2026-06-29"
 }

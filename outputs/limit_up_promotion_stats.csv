@@ -1,0 +1,4 @@
+﻿trade_date,previous_trade_date,yesterday_limit_up_count,today_limit_up_count,today_continuation_count,continuation_rate_pct,feedback_promoted_count,feedback_promotion_rate_pct,first_board_count,highest_consecutive_boards,data_quality,source_dir,updated_at
+2026-06-29,2026-06-26,60,107,9,15.00,9,15.00,98,3,ok,outputs/20260629/1_market_cycle,2026-07-01T23:16:26
+2026-06-30,2026-06-29,107,140,20,18.69,20,18.69,120,3,ok,outputs/20260630/1_market_cycle,2026-07-01T23:16:26
+2026-07-01,2026-06-30,140,152,24,17.14,23,16.43,128,3,continuation_count_differs_from_feedback,outputs/20260701/1_market_cycle,2026-07-01T23:16:26

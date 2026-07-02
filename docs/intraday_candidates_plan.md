@@ -61,8 +61,8 @@ MarketCycle
 候选股模块优先读取：
 
 ```text
-outputs/market_cycle_YYYYMMDD/result.json
-outputs/theme_selection_YYYYMMDD/result.json
+outputs/YYYYMMDD/1_market_cycle/result.json
+outputs/YYYYMMDD/1_market_cycle/limit_up_pool.csv
 ```
 
 从 `MarketCycle.next_context` 使用：
@@ -218,7 +218,7 @@ outputs/intraday_candidates_YYYYMMDD/
 | --- | --- |
 | `pass` | 有核心候选，允许进入竞价决策 |
 | `watch` | 有观察候选，但没有达到主动交易质量 |
-| `block` | 没有候选，或上游周期/题材阻断 |
+| `block` | 没有候选，或市场周期阻断 |
 
 ### 4.2 candidates.csv
 
@@ -231,11 +231,11 @@ outputs/intraday_candidates_YYYYMMDD/
 | `candidate_status` | `core` / `watch` / `blocked` |
 | `code` | 股票代码 |
 | `name` | 股票名称 |
-| `theme_name` | 归属题材 |
-| `theme_rank` | 题材排名 |
-| `theme_status` | 题材状态 |
-| `theme_score` | 题材分 |
-| `preliminary_score` | 初筛分：市场、题材、地位、封板质量 |
+| `theme_name` | 归属方向/行业 |
+| `theme_rank` | 同方向强度排名 |
+| `theme_status` | 同方向活跃状态 |
+| `theme_score` | 同方向强度分 |
+| `preliminary_score` | 初筛分：市场、同方向环境、地位、封板质量 |
 | `kline_score` | 个股 K 线周期分 |
 | `candidate_score` | 最终候选总分 |
 | `touch_limit_probability` | 明日触及涨停概率 |
@@ -348,16 +348,14 @@ outputs/intraday_candidates_YYYYMMDD/
 
 硬过滤先于评分。不能让低质量股票靠某几个高分项混进候选池。
 
-### 6.1 市场与题材过滤
+### 6.1 市场过滤与同方向降级
 
 | 条件 | 处理 |
 | --- | --- |
 | `MarketCycle.allow_trade=false` | 不生成核心候选，只生成观察报告 |
-| `ThemeSelection.allow_trade=false` | 不生成核心候选，只生成观察报告 |
 | 市场周期为 `退潮` 或 `冰点` | 默认无核心候选，除非后续人工开关允许 |
-| 题材状态为 `block` | 个股不进入候选 |
-| 题材风险含 `高位负反馈` | 题材内个股降级或阻断 |
-| 题材风险含 `题材独苗` | 只允许前排观察，不给高概率 |
+| 同方向高位负反馈 | 相关个股降级或阻断 |
+| 同方向独苗 | 扣减同方向环境分，但不作为白名单过滤 |
 
 ### 6.2 股票范围过滤
 
@@ -650,10 +648,9 @@ Final:
 | 条件 | 处理 |
 | --- | --- |
 | `preliminary_score >= 60` | 进入 K 线分析 |
-| 题材排名第 1 且个股为前排 | 即使 55-59 分也进入 |
 | `stock_role=theme_leader` | 必须进入 |
 | `stock_role=back_row` 且分数 < 70 | 不拉 K 线，直接观察或阻断 |
-| 上游市场或题材阻断 | 不拉 K 线，只输出观察报告 |
+| 上游市场阻断 | 不拉 K 线，只输出观察报告 |
 
 ### 9.2 市场环境分 market_context，20 分
 
@@ -676,16 +673,14 @@ Final:
 
 最低不低于 0。
 
-### 9.3 题材环境分 theme_context，30 分
+### 9.3 同方向环境分 theme_context，30 分
 
 | 条件 | 分数 |
 | --- | ---: |
-| 题材排名第 1，状态 `pass`，分数 >= 80 | 30 |
-| 题材排名前 3，状态 `pass` | 26 |
-| 题材状态 `pass` | 22 |
-| 题材状态 `watch`，分数 >= 70 | 14 |
-| 题材状态 `watch`，分数 < 70 | 8 |
-| 题材状态 `block` | 0 |
+| 同方向强度排名第 1，强度分 >= 80 | 30 |
+| 同方向强度排名前 3 | 26 |
+| 其他活跃方向 | 22 |
+| 上下文不完整 | 12 |
 
 风险调整：
 
@@ -1203,16 +1198,16 @@ PYTHONPATH=src python3 scripts/run_stock_kline_analysis.py --date 2026-06-30 --c
 
 目标：
 
-- 从 `theme_selection_YYYYMMDD/result.json` 读取题材白名单。
-- 从 `market_cycle_YYYYMMDD/limit_up_pool.csv` 读取涨停池。
-- 只保留主板 10cm、白名单题材内股票。
+- 从 `outputs/YYYYMMDD/1_market_cycle/limit_up_pool.csv` 读取涨停池。
+- 只保留主板 10cm 股票。
+- 从涨停池按行业自动生成同方向上下文，不读取题材白名单。
 - 计算 `preliminary_score`。
 - 生成需要 K 线分析的 shortlist。
 
 验收：
 
-- 当 `ThemeSelection` 有 `selected_themes` 时，能生成候选。
-- 当 `ThemeSelection` 阻断时，结果为 `watch` 或 `block`。
+- 当市场周期允许交易时，能直接生成候选。
+- 当市场周期阻断时，结果为 `watch` 或 `block`。
 
 ### 阶段 4：合成 K 线评分和最终概率
 
@@ -1247,7 +1242,7 @@ PYTHONPATH=src python3 scripts/run_stock_kline_analysis.py --date 2026-06-30 --c
 - `decision_trace.csv` 可复盘。
 
 - 测试覆盖硬过滤、角色识别、阶段识别、评分、概率映射、文件输出。
-- 能基于 `outputs/market_cycle_20260630` 和 `outputs/theme_selection_20260630` 生成完整结果。
+- 能基于 `outputs/20260630/1_market_cycle` 生成完整结果。
 
 ### 阶段 6：历史股性增强
 
@@ -1284,7 +1279,7 @@ PYTHONPATH=src python3 scripts/run_stock_kline_analysis.py --date 2026-06-30 --c
 | --- | --- |
 | `test_filters_non_main_board` | 排除创业板、科创板、ST |
 | `test_blocks_when_market_disallows_trade` | 市场阻断时不出核心候选 |
-| `test_uses_allowed_themes_only_for_core` | 只有白名单题材出核心候选 |
+| `test_builds_group_context_from_limit_pool` | 仅凭市场周期和涨停池生成同方向上下文 |
 | `test_assigns_theme_leader_role` | 题材最高板和最早板识别为龙头 |
 | `test_assigns_back_row_role` | 后排尾盘板识别为后排 |
 | `test_calls_kline_analysis_for_shortlist` | 初筛后对 shortlist 调用 K 线分析 |

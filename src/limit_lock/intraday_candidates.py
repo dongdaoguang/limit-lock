@@ -52,20 +52,17 @@ class IntradayCandidatesResult(ModuleResult):
 
 
 class IntradayCandidatesAnalyzer:
-    """Build next-day candidate stocks using market, theme, limit-board, and K-line context."""
+    """Build next-day candidate stocks using market, limit-board, group, and K-line context."""
 
     module_name = "intraday_candidates"
 
     def analyze(self, data: IntradayCandidatesInput) -> IntradayCandidatesResult:
         market_context = data.market_context or {}
-        theme_context = data.theme_context or {}
-        theme_by_name = build_theme_map(theme_context)
+        theme_by_name = build_limit_up_group_map(data.limit_up_rows)
         theme_by_code = build_theme_by_code(theme_by_name)
         failed_by_code = group_by_code(data.failed_limit_up_rows)
         limit_down_by_theme = group_limit_down_by_theme(data.limit_down_rows)
         market_allow_trade = bool(market_context.get("allow_trade", False))
-        theme_next_context = theme_context.get("next_context") or {}
-        theme_allow_trade = bool(theme_context.get("allow_trade", theme_next_context.get("allow_trade", False)))
 
         candidates = []
         for row in data.limit_up_rows:
@@ -83,7 +80,6 @@ class IntradayCandidatesAnalyzer:
                 failed_by_code.get(code, []),
                 limit_down_by_theme.get(theme_name, []),
                 market_allow_trade,
-                theme_allow_trade,
                 use_kline_score=data.use_kline_score,
             )
             if code and name:
@@ -97,14 +93,14 @@ class IntradayCandidatesAnalyzer:
         watch_candidates = [item for item in candidates if item["candidate_status"] == "watch"]
         blocked_candidates = [item for item in candidates if item["candidate_status"] == "blocked"]
         candidate_by_code = {item["code"]: item for item in candidates}
-        status = result_status(core_candidates, watch_candidates, market_allow_trade, theme_allow_trade)
+        status = result_status(core_candidates, watch_candidates, market_allow_trade)
         top = candidates[0] if candidates else {}
-        risk_flags = result_risk_flags(market_context, theme_context, candidates)
+        risk_flags = result_risk_flags(market_context, candidates)
         core_codes = [item["code"] for item in core_candidates]
 
         next_context = {
             "trade_date": data.trade_date,
-            "allow_trade": bool(core_candidates) and market_allow_trade and theme_allow_trade,
+            "allow_trade": bool(core_candidates) and market_allow_trade,
             "candidate_count": len(candidates),
             "core_candidate_count": len(core_candidates),
             "watch_candidate_count": len(watch_candidates),
@@ -112,9 +108,9 @@ class IntradayCandidatesAnalyzer:
             "candidate_codes": [item["code"] for item in candidates if item["candidate_status"] != "blocked"],
             "core_candidate_codes": core_codes,
             "candidate_by_code": candidate_by_code,
-            "max_position_pct": market_context.get("max_position_pct", theme_context.get("max_position_pct", 0.0)),
-            "market_regime": market_context.get("market_regime") or theme_context.get("market_regime"),
-            "attack_level": market_context.get("attack_level") or theme_context.get("attack_level"),
+            "max_position_pct": market_context.get("max_position_pct", 0.0),
+            "market_regime": market_context.get("market_regime"),
+            "attack_level": market_context.get("attack_level"),
             "preferred_next_modules": ["auction_decision"] if core_candidates else [],
         }
 
@@ -126,7 +122,10 @@ class IntradayCandidatesAnalyzer:
             summary=summary(candidates, core_candidates, watch_candidates),
             signals={
                 "market_context": market_context,
-                "theme_context": theme_context,
+                "stock_group_context": {
+                    "groups": list(theme_by_name.values()),
+                    "source": "limit_up_pool_industry",
+                },
                 "candidate_count": len(candidates),
                 "core_candidate_count": len(core_candidates),
                 "watch_candidate_count": len(watch_candidates),
@@ -155,7 +154,6 @@ def build_candidate(
     failed_rows: list[dict[str, Any]],
     theme_limit_down_rows: list[dict[str, Any]],
     market_allow_trade: bool,
-    theme_allow_trade: bool,
     use_kline_score: bool = True,
 ) -> dict[str, Any]:
     code = normalize_code(row.get("code"))
@@ -164,7 +162,7 @@ def build_candidate(
     role = classify_stock_role(metrics, theme)
     component_scores, score_reasons = score_preliminary_components(metrics, role, theme, market_context)
     preliminary_risk_flags, risk_penalty, risk_reason = score_preliminary_risk(
-        metrics, role, theme, market_context, market_allow_trade, theme_allow_trade
+        metrics, role, theme, market_context, market_allow_trade
     )
     component_scores["preliminary_risk_penalty"] = risk_penalty
     score_reasons["preliminary_risk_penalty"] = risk_reason
@@ -192,7 +190,6 @@ def build_candidate(
         risk_flags,
         market_context,
         market_allow_trade,
-        theme_allow_trade,
         use_kline_score=use_kline_score,
     )
     conditions = build_auction_watch_conditions(role, theme, kline, risk_flags)
@@ -374,26 +371,22 @@ def score_market_context(market_context: dict[str, Any]) -> tuple[float, str]:
 
 
 def score_theme_context(theme: dict[str, Any]) -> tuple[float, str]:
-    status = str(theme.get("status") or "block")
+    status = str(theme.get("status") or "active")
     rank = to_int(theme.get("rank"))
     score_value = to_float(theme.get("score")) or 0.0
-    if status == "pass" and rank == 1 and score_value >= 80:
+    if status == "active" and rank == 1 and score_value >= 80:
         score = 30
-    elif status == "pass" and 1 <= rank <= 3:
+    elif status == "active" and 1 <= rank <= 3:
         score = 26
-    elif status == "pass":
+    elif status == "active":
         score = 22
-    elif status == "watch" and score_value >= 70:
-        score = 14
-    elif status == "watch":
-        score = 8
     else:
-        score = 0
-    penalties = {"题材独苗": 4, "后排为主": 2, "炸板偏多": 3, "持续性不足": 3, "高位负反馈": 6, "题材不纯": 1}
+        score = 12
+    penalties = {"同方向独苗": 4, "后排为主": 2, "炸板偏多": 3, "高位负反馈": 6}
     for flag, penalty in penalties.items():
         if flag in (theme.get("risk_flags") or []):
             score -= penalty
-    return max(score, 0), f"题材={theme.get('theme_name')}，排名={rank}，状态={status}"
+    return max(score, 0), f"所属方向={theme.get('theme_name')}，同方向强度排名={rank}，状态={status}"
 
 
 def score_stock_position(role: str) -> tuple[float, str]:
@@ -448,7 +441,6 @@ def score_preliminary_risk(
     theme: dict[str, Any],
     market_context: dict[str, Any],
     market_allow_trade: bool,
-    theme_allow_trade: bool,
 ) -> tuple[list[str], float, str]:
     flags = []
     penalty = 0.0
@@ -457,9 +449,6 @@ def score_preliminary_risk(
         penalty -= 20
     if not market_allow_trade:
         flags.append("市场阻断")
-        penalty -= 8
-    if not theme_allow_trade or theme.get("status") == "block":
-        flags.append("题材阻断")
         penalty -= 8
     if "高位股负反馈" in (market_context.get("risk_flags") or []):
         flags.append("市场高位负反馈")
@@ -579,17 +568,14 @@ def classify_candidate_status(
     risk_flags: list[str],
     market_context: dict[str, Any],
     market_allow_trade: bool,
-    theme_allow_trade: bool,
     use_kline_score: bool = True,
 ) -> str:
-    if not market_allow_trade or not theme_allow_trade or theme.get("status") == "block":
+    if not market_allow_trade:
         return "blocked" if candidate_score < 72 else "watch"
     regime = str(market_context.get("market_regime") or "混沌")
     core_threshold, watch_threshold = candidate_thresholds(regime)
     kline_score = to_float(kline.get("kline_score")) or 0.0
     if use_kline_score and kline_score < 35:
-        return "blocked"
-    if theme.get("status") == "block":
         return "blocked"
     if "非主板10cm" in risk_flags:
         return "blocked"
@@ -604,8 +590,6 @@ def classify_candidate_status(
         max_watch = True
     if "炸板偏多" in risk_flags and role != "theme_leader":
         max_watch = True
-    if theme.get("status") == "watch":
-        max_watch = True
     if candidate_score >= core_threshold and not max_watch:
         return "core"
     return "watch"
@@ -613,20 +597,20 @@ def classify_candidate_status(
 
 def build_auction_watch_conditions(role: str, theme: dict[str, Any], kline: dict[str, Any], risk_flags: list[str]) -> list[str]:
     conditions = [
-        "竞价强度不能明显弱于同题材核心股",
-        "同题材前排不能集体低开或出现核按钮",
+        "竞价强度不能明显弱于同方向核心股",
+        "同方向前排不能集体低开或出现核按钮",
         "9:20后不能出现明显撤单衰减",
     ]
     if role == "theme_leader":
-        conditions.append("题材龙头应高开或强平开，后排反馈不能明显转弱")
+        conditions.append("同方向龙头应高开或强平开，后排反馈不能明显转弱")
     elif role == "front_runner":
-        conditions.append("竞价强度需保持题材前列，不能被更高辨识度股票卡位")
+        conditions.append("竞价强度需保持同方向前列，不能被更高辨识度股票卡位")
     elif role == "promotion_candidate":
-        conditions.append("首板或二板晋级需要竞价强于题材平均且有足够竞价金额")
+        conditions.append("首板或二板晋级需要竞价强于同方向平均且有足够竞价金额")
     elif role == "risk_repair":
         conditions.append("只看弱转强，低开无量或撤单明显则放弃")
     elif role == "back_row":
-        conditions.append("后排默认不交易，仅观察题材扩散")
+        conditions.append("后排默认不交易，仅观察同方向扩散")
     if kline.get("cycle_phase") == "healthy_divergence":
         conditions.append("分歧后次日必须弱转强确认")
     if "买入可达性差" in risk_flags or role == "inaccessible_board":
@@ -636,18 +620,50 @@ def build_auction_watch_conditions(role: str, theme: dict[str, Any], kline: dict
     return conditions
 
 
-def build_theme_map(theme_context: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    themes = []
-    signals = theme_context.get("signals") or {}
-    themes.extend(signals.get("themes") or [])
-    themes.extend(theme_context.get("selected_themes") or [])
-    themes.extend(theme_context.get("watch_themes") or [])
-    themes.extend(theme_context.get("blocked_themes") or [])
+def build_limit_up_group_map(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Build neutral same-day industry groups from the limit-up pool."""
+
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        theme_name = str(row.get("industry") or "未分类").strip() or "未分类"
+        grouped.setdefault(theme_name, []).append(row)
+
+    ranked_groups = sorted(
+        grouped.items(),
+        key=lambda item: (
+            -len(item[1]),
+            -max(to_int(row.get("consecutive_boards")) for row in item[1]),
+            item[0],
+        ),
+    )
     result: dict[str, dict[str, Any]] = {}
-    for theme in themes:
-        name = str(theme.get("theme_name") or "").strip()
-        if name and name not in result:
-            result[name] = theme
+    for rank, (theme_name, members) in enumerate(ranked_groups, start=1):
+        sorted_members = sorted(
+            members,
+            key=lambda row: (
+                time_as_int(row.get("first_limit_time")),
+                -to_int(row.get("consecutive_boards")),
+                normalize_code(row.get("code")),
+            ),
+        )
+        member_codes = [normalize_code(row.get("code")) for row in sorted_members if normalize_code(row.get("code"))]
+        max_boards = max((to_int(row.get("consecutive_boards")) for row in members), default=0)
+        limit_up_count = len(members)
+        score = min(100, 45 + limit_up_count * 8 + max_boards * 5)
+        risk_flags = ["同方向独苗"] if limit_up_count == 1 else []
+        result[theme_name] = {
+            "theme_name": theme_name,
+            "rank": rank,
+            "status": "active",
+            "score": score,
+            "risk_flags": risk_flags,
+            "metrics": {
+                "limit_up_count": limit_up_count,
+                "max_consecutive_boards": max_boards,
+            },
+            "member_codes": member_codes,
+            "member_names": [row_name(row) for row in sorted_members],
+        }
     return result
 
 
@@ -665,24 +681,24 @@ def build_unknown_theme(theme_name: str) -> dict[str, Any]:
     return {
         "theme_name": theme_name,
         "rank": 999,
-        "status": "block",
-        "score": 0,
-        "risk_flags": ["题材不在白名单"],
+        "status": "active",
+        "score": 45,
+        "risk_flags": [],
         "metrics": {},
         "member_codes": [],
     }
 
 
-def result_status(core: list[dict[str, Any]], watch: list[dict[str, Any]], market_allow_trade: bool, theme_allow_trade: bool) -> str:
-    if core and market_allow_trade and theme_allow_trade:
+def result_status(core: list[dict[str, Any]], watch: list[dict[str, Any]], market_allow_trade: bool) -> str:
+    if core and market_allow_trade:
         return "pass"
     if core or watch:
         return "watch"
     return "block"
 
 
-def result_risk_flags(market_context: dict[str, Any], theme_context: dict[str, Any], candidates: list[dict[str, Any]]) -> list[str]:
-    flags = merge_unique(list(market_context.get("risk_flags") or []), list(theme_context.get("risk_flags") or []))
+def result_risk_flags(market_context: dict[str, Any], candidates: list[dict[str, Any]]) -> list[str]:
+    flags = merge_unique(list(market_context.get("risk_flags") or []))
     if not any(item["candidate_status"] == "core" for item in candidates):
         flags.append("无核心候选")
     if sum(1 for item in candidates if item["candidate_status"] == "blocked") > len(candidates) * 0.6 if candidates else False:

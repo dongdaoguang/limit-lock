@@ -11,7 +11,6 @@ from limit_lock.output_paths import (
     kline_cache_output_dir,
     market_cycle_output_dir,
     stock_kline_analysis_output_dir,
-    theme_selection_output_dir,
 )
 
 
@@ -70,10 +69,8 @@ class IntradayCandidatesJobTest(unittest.TestCase):
 
 def build_upstream_outputs(root: Path):
     market_dir = market_cycle_output_dir(root, "2026-06-30")
-    theme_dir = theme_selection_output_dir(root, "2026-06-30")
     kline_cache_dir = kline_cache_output_dir(root, "2026-06-30")
     market_dir.mkdir(parents=True)
-    theme_dir.mkdir(parents=True)
     kline_cache_dir.mkdir(parents=True)
 
     write_json(
@@ -88,28 +85,6 @@ def build_upstream_outputs(root: Path):
                 "max_position_pct": 0.15,
                 "risk_flags": [],
             }
-        },
-    )
-    theme = {
-        "trade_date": "2026-06-30",
-        "rank": 1,
-        "theme_name": "机器人",
-        "status": "pass",
-        "score": 86,
-        "risk_flags": [],
-        "metrics": {"max_consecutive_boards": 2},
-        "member_codes": ["600001"],
-        "member_names": ["样本A"],
-    }
-    write_json(
-        theme_dir / "result.json",
-        {
-            "next_context": {"allow_trade": True, "allowed_themes": ["机器人"]},
-            "signals": {"themes": [theme]},
-            "selected_themes": [theme],
-            "watch_themes": [],
-            "blocked_themes": [],
-            "risk_flags": [],
         },
     )
     write_csv(kline_cache_dir / "all_candidate_kline.csv", build_kline_rows())

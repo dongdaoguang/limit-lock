@@ -20,8 +20,8 @@
 2026-07-01,2026-06-30,19,300545,0,联得装备,1,093648,093648,163145875.0,0,光学光电,联得装备,43.17,-6.56,-3.03,47.54,48.2,42.65,46.2,1829922655.08,34.54,5161359224.0,8006367602.0,False,False,False,negative,eastmoney_previous_limit_up_pool_plus_current_snapshot
 2026-07-01,2026-06-30,20,002106,0,莱宝高科,1,093715,093715,196813653.0,0,光学光电,莱宝高科,18.05,3.03,0.53,17.35,18.35,16.37,17.52,2009221548.45,16.69,12723489511.0,12739981688.0,False,False,False,positive,eastmoney_previous_limit_up_pool_plus_current_snapshot
 2026-07-01,2026-06-30,21,300269,0,联建光电,1,093733,093733,84469953.0,0,光学光电,联建光电,6.17,11.98,0.66,5.88,6.5,5.6,5.51,746708583.59,24.05,3243433433.0,3388032300.0,False,False,False,positive,eastmoney_previous_limit_up_pool_plus_current_snapshot
-2026-07-01,2026-06-30,22,603226,1,菲林格尔,1,093733,093733,65993404.0,0,家居用品,,,,,,,,,,,,,False,False,False,no_snapshot,eastmoney_previous_limit_up_pool_plus_current_snapshot
-2026-07-01,2026-06-30,23,600737,1,中粮糖业,1,093733,094218,78130721.0,1,农产品加,中粮糖业,12.89,4.54,0.56,12.74,13.29,12.45,12.33,1004835800.0,3.61,27569753659.0,27569753659.0,False,False,False,positive,eastmoney_previous_limit_up_pool_plus_current_snapshot
+2026-07-01,2026-06-30,22,600737,1,中粮糖业,1,093733,094218,78130721.0,1,农产品加,中粮糖业,12.89,4.54,0.56,12.74,13.29,12.45,12.33,1004835800.0,3.61,27569753659.0,27569753659.0,False,False,False,positive,eastmoney_previous_limit_up_pool_plus_current_snapshot
+2026-07-01,2026-06-30,23,603226,1,菲林格尔,1,093733,093733,65993404.0,0,家居用品,,,,,,,,,,,,,False,False,False,no_snapshot,eastmoney_previous_limit_up_pool_plus_current_snapshot
 2026-07-01,2026-06-30,24,002587,0,奥拓电子,1,093751,094006,62069975.0,1,光学光电,奥拓电子,7.53,-3.59,-0.28,7.76,7.88,7.43,7.81,926140005.68,23.0,4011326759.0,4928416295.0,False,False,False,negative,eastmoney_previous_limit_up_pool_plus_current_snapshot
 2026-07-01,2026-06-30,25,002036,0,联创电子,1,093757,094427,55941315.0,2,光学光电,联创电子,7.57,0.0,0.0,7.7,7.86,7.51,7.57,504563148.55,6.23,7989891057.0,8006017284.0,False,False,False,flat,eastmoney_previous_limit_up_pool_plus_current_snapshot
 2026-07-01,2026-06-30,26,603033,1,三维股份,2,093801,093801,89234646.0,0,橡胶,,,,,,,,,,,,,False,False,False,no_snapshot,eastmoney_previous_limit_up_pool_plus_current_snapshot
@@ -109,8 +109,8 @@
 2026-07-01,2026-06-30,108,603335,1,迪生力,1,131124,131124,98263995.0,0,汽车零部,,,,,,,,,,,,,False,False,False,no_snapshot,eastmoney_previous_limit_up_pool_plus_current_snapshot
 2026-07-01,2026-06-30,109,603662,1,柯力传感,1,131403,131639,26233262.0,3,通用设备,,,,,,,,,,,,,False,False,False,no_snapshot,eastmoney_previous_limit_up_pool_plus_current_snapshot
 2026-07-01,2026-06-30,110,688589,1,力合微,1,131921,131921,21641185.0,0,半导体,,,,,,,,,,,,,False,False,False,no_snapshot,eastmoney_previous_limit_up_pool_plus_current_snapshot
-2026-07-01,2026-06-30,111,600846,1,同济科技,1,132102,132353,32397550.0,1,工程咨询,同济科技,10.54,5.4,0.54,10.0,10.69,10.0,10.0,117509929.0,1.8,6584986379.0,6584986379.0,False,False,False,positive,eastmoney_previous_limit_up_pool_plus_current_snapshot
-2026-07-01,2026-06-30,112,600641,1,先导基电,1,132102,134556,81467263.0,1,半导体,先导基电,43.85,10.01,3.99,41.17,43.85,40.59,39.86,5470812363.0,13.6,40808121992.0,41520070592.0,True,False,False,promoted,eastmoney_previous_limit_up_pool_plus_current_snapshot
+2026-07-01,2026-06-30,111,600641,1,先导基电,1,132102,134556,81467263.0,1,半导体,先导基电,43.85,10.01,3.99,41.17,43.85,40.59,39.86,5470812363.0,13.6,40808121992.0,41520070592.0,True,False,False,promoted,eastmoney_previous_limit_up_pool_plus_current_snapshot
+2026-07-01,2026-06-30,112,600846,1,同济科技,1,132102,132353,32397550.0,1,工程咨询,同济科技,10.54,5.4,0.54,10.0,10.69,10.0,10.0,117509929.0,1.8,6584986379.0,6584986379.0,False,False,False,positive,eastmoney_previous_limit_up_pool_plus_current_snapshot
 2026-07-01,2026-06-30,113,603212,1,赛伍技术,1,132449,132449,46223503.0,0,光伏设备,,,,,,,,,,,,,True,False,False,no_snapshot,eastmoney_previous_limit_up_pool_plus_current_snapshot
 2026-07-01,2026-06-30,114,603130,1,云中马,1,132821,132821,27444404.0,0,纺织制造,,,,,,,,,,,,,False,False,False,no_snapshot,eastmoney_previous_limit_up_pool_plus_current_snapshot
 2026-07-01,2026-06-30,115,300563,0,神宇股份,1,132845,132845,44203457.0,0,通信设备,神宇股份,29.73,4.72,1.34,28.78,30.47,28.47,28.39,434990899.59,11.68,3767679362.0,5414966129.0,False,False,False,positive,eastmoney_previous_limit_up_pool_plus_current_snapshot

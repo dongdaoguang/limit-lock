@@ -432,7 +432,7 @@ high_board_negative_count = 昨日连板高度 >= 3 且今日涨跌幅 <= -5% �
     "data_quality": {
       "snapshot_fallback_used": true
     },
-    "preferred_next_modules": ["theme_selection"]
+    "preferred_next_modules": ["intraday_candidates"]
   }
 }
 ```

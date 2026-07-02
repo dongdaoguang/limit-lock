@@ -78,7 +78,7 @@ class MarketCycleAnalyzer:
             "risk_flags": risk_flags,
             "blocked_reasons": blocked_reasons,
             "data_quality": data.metadata.get("data_quality", {}),
-            "preferred_next_modules": ["theme_selection"] if allow_trade else [],
+            "preferred_next_modules": ["intraday_candidates"] if allow_trade else [],
         }
 
         return MarketCycleResult(

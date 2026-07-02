@@ -8,9 +8,9 @@
   },
   "input_file": "outputs/20260630/3_intraday_candidates/input.json",
   "kline_review": {
-    "analysis_count": 45,
+    "analysis_count": 76,
     "kline_csv": "outputs/20260630/kline_cache/all_candidate_kline.csv",
-    "shortlist_count": 45,
+    "shortlist_count": 76,
     "source": "generated_after_preliminary_screen"
   },
   "output_dir": "outputs/20260630/3_intraday_candidates",
@@ -26,8 +26,7 @@
     "limit_up_pool": "outputs/20260630/1_market_cycle/limit_up_pool.csv",
     "market_breadth_snapshot": "outputs/20260630/1_market_cycle/market_breadth_snapshot.csv",
     "market_cycle_result": "outputs/20260630/1_market_cycle/result.json",
-    "previous_limit_feedback": "outputs/20260630/1_market_cycle/previous_limit_feedback.csv",
-    "theme_selection_result": "outputs/20260630/2_theme_selection/result.json"
+    "previous_limit_feedback": "outputs/20260630/1_market_cycle/previous_limit_feedback.csv"
   },
   "trade_date": "2026-06-30"
 }

@@ -27,7 +27,7 @@
     "market_score": 76,
     "max_position_pct": 0.15,
     "preferred_next_modules": [
-      "theme_selection"
+      "intraday_candidates"
     ],
     "risk_flags": [
       "晋级率偏低"
