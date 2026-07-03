@@ -1,2 +1,0 @@
-﻿selection_date,validation_date,sample_count,close_limit_hits,touch_limit_hits,failed_limit_count,no_touch_count,close_limit_hit_rate_pct,touch_limit_hit_rate_pct,strong_quality_count,avg_limit_quality_score,hit_codes,failed_limit_codes,output_file
-2026-06-29,2026-06-30,3,0,0,0,3,0.0,0.0,0,0.0,,,outputs/20260630/4_candidate_validation/candidate_validation.csv

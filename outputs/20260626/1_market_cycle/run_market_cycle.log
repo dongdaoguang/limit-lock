@@ -1,0 +1,65 @@
+2026-07-02 16:20:50 INFO MainThread START market_cycle_job trade_date=2026-06-26 output_dir=outputs/20260626/1_market_cycle max_workers=4
+2026-07-02 16:20:50 INFO MainThread START find_local_previous_index_turnover_snapshot
+2026-07-02 16:20:50 INFO MainThread DONE find_local_previous_index_turnover_snapshot duration=0.00s
+2026-07-02 16:20:50 INFO MainThread METRIC index_klines skipped reason=local_previous_index_turnover_available file=outputs/20260625/1_market_cycle/index_turnover_snapshot.csv
+2026-07-02 16:20:50 INFO MainThread START collect_payloads parallel_groups=3
+2026-07-02 16:20:50 INFO ThreadPoolExecutor-10_0 START fetch_limit_up_pool
+2026-07-02 16:20:50 INFO ThreadPoolExecutor-10_1 START load_local_market_breadth_snapshot
+2026-07-02 16:20:50 INFO ThreadPoolExecutor-10_2 START fetch_index_turnover_snapshot
+2026-07-02 16:20:50 INFO ThreadPoolExecutor-10_1 DONE load_local_market_breadth_snapshot duration=0.00s
+2026-07-02 16:20:50 INFO ThreadPoolExecutor-10_1 METRIC market_breadth_snapshot cache_miss reason=local_market_breadth_snapshot_missing_file file=outputs/20260626/1_market_cycle/market_breadth_snapshot.csv
+2026-07-02 16:20:50 INFO ThreadPoolExecutor-10_1 START fetch_market_breadth_snapshot
+2026-07-02 16:20:50 INFO ThreadPoolExecutor-10_2 DONE fetch_index_turnover_snapshot duration=0.12s
+2026-07-02 16:20:50 INFO ThreadPoolExecutor-10_2 START write_index_turnover_snapshot_csv
+2026-07-02 16:20:50 INFO ThreadPoolExecutor-10_2 DONE write_index_turnover_snapshot_csv duration=0.00s
+2026-07-02 16:20:50 INFO ThreadPoolExecutor-10_2 METRIC index_turnover_snapshot rows=4 market_turnover_yi=34505.51 sh_change_pct=-2.03 sz_change_pct=-3.85 csv=outputs/20260626/1_market_cycle/index_turnover_snapshot.csv
+2026-07-02 16:20:50 INFO MainThread DONE collect_group group=index_turnover_snapshot
+2026-07-02 16:20:51 INFO ThreadPoolExecutor-10_0 DONE fetch_limit_up_pool duration=1.08s
+2026-07-02 16:20:51 INFO ThreadPoolExecutor-10_0 START write_limit_up_pool_csv
+2026-07-02 16:20:51 INFO ThreadPoolExecutor-10_0 DONE write_limit_up_pool_csv duration=0.00s
+2026-07-02 16:20:51 INFO ThreadPoolExecutor-10_0 METRIC limit_up_pool rows=60 csv=outputs/20260626/1_market_cycle/limit_up_pool.csv
+2026-07-02 16:20:51 INFO ThreadPoolExecutor-10_0 START fetch_limit_down_pool
+2026-07-02 16:21:00 INFO ThreadPoolExecutor-10_0 DONE fetch_limit_down_pool duration=8.89s
+2026-07-02 16:21:00 INFO ThreadPoolExecutor-10_0 START write_limit_down_pool_csv
+2026-07-02 16:21:00 INFO ThreadPoolExecutor-10_0 DONE write_limit_down_pool_csv duration=0.00s
+2026-07-02 16:21:00 INFO ThreadPoolExecutor-10_0 METRIC limit_down_pool rows=30 csv=outputs/20260626/1_market_cycle/limit_down_pool.csv
+2026-07-02 16:21:00 INFO ThreadPoolExecutor-10_0 START fetch_failed_limit_up_pool
+2026-07-02 16:21:01 INFO ThreadPoolExecutor-10_0 DONE fetch_failed_limit_up_pool duration=1.11s
+2026-07-02 16:21:01 INFO ThreadPoolExecutor-10_0 START write_failed_limit_up_pool_csv
+2026-07-02 16:21:01 INFO ThreadPoolExecutor-10_0 DONE write_failed_limit_up_pool_csv duration=0.00s
+2026-07-02 16:21:01 INFO ThreadPoolExecutor-10_0 METRIC failed_limit_up_pool rows=35 csv=outputs/20260626/1_market_cycle/failed_limit_up_pool.csv
+2026-07-02 16:21:01 INFO MainThread DONE collect_group group=limit_risk_pools
+2026-07-02 16:21:17 INFO ThreadPoolExecutor-10_1 DONE fetch_market_breadth_snapshot duration=26.78s
+2026-07-02 16:21:17 INFO ThreadPoolExecutor-10_1 START write_market_breadth_snapshot_csv
+2026-07-02 16:21:17 INFO ThreadPoolExecutor-10_1 DONE write_market_breadth_snapshot_csv duration=0.06s
+2026-07-02 16:21:17 INFO ThreadPoolExecutor-10_1 START write_limit_down_detected_from_snapshot_csv
+2026-07-02 16:21:17 INFO ThreadPoolExecutor-10_1 DONE write_limit_down_detected_from_snapshot_csv duration=0.01s
+2026-07-02 16:21:17 INFO ThreadPoolExecutor-10_1 METRIC market_breadth_snapshot rows=5530 main_board_rows=3041 advancers=1380 decliners=1555 source=tencent_realtime_quote_with_akshare_code_list csv=outputs/20260626/1_market_cycle/market_breadth_snapshot.csv
+2026-07-02 16:21:17 INFO ThreadPoolExecutor-10_1 METRIC limit_down_detected_from_snapshot rows=88 main_board_rows=76 main_board_closed_rows=42 csv=outputs/20260626/1_market_cycle/limit_down_detected_from_snapshot.csv
+2026-07-02 16:21:17 INFO MainThread DONE collect_group group=market_breadth_snapshot
+2026-07-02 16:21:17 INFO MainThread START fetch_previous_limit_up_pool
+2026-07-02 16:21:17 INFO MainThread DONE fetch_previous_limit_up_pool duration=0.09s
+2026-07-02 16:21:17 INFO MainThread METRIC previous_trade_date inferred=2026-06-25 previous_limit_up_rows=86
+2026-07-02 16:21:17 INFO MainThread METRIC previous_index_turnover_snapshot rows=4 market_turnover_yi=34505.51 source=local_index_turnover_snapshot_csv file=outputs/20260625/1_market_cycle/index_turnover_snapshot.csv
+2026-07-02 16:21:17 INFO MainThread START write_previous_limit_feedback_csv
+2026-07-02 16:21:17 INFO MainThread DONE write_previous_limit_feedback_csv duration=0.00s
+2026-07-02 16:21:17 INFO MainThread METRIC previous_limit_feedback rows=86 promoted=8 high_board_negative=0
+2026-07-02 16:21:17 INFO MainThread DONE collect_payloads duration=26.98s csv_files=failed_limit_up,index_turnover_snapshot,limit_down,limit_down_detected_from_snapshot,limit_up,market_breadth_snapshot,previous_limit_feedback
+2026-07-02 16:21:17 INFO MainThread START build_market_cycle_input
+2026-07-02 16:21:17 INFO MainThread DONE build_market_cycle_input duration=0.02s
+2026-07-02 16:21:17 INFO MainThread START build_market_big_cycle_input
+2026-07-02 16:21:17 INFO MainThread DONE build_market_big_cycle_input duration=0.21s
+2026-07-02 16:21:17 INFO MainThread START load_market_cycle_history_inputs
+2026-07-02 16:21:17 INFO MainThread DONE load_market_cycle_history_inputs duration=0.00s
+2026-07-02 16:21:17 INFO MainThread START analyze_market_cycle
+2026-07-02 16:21:17 INFO MainThread DONE analyze_market_cycle duration=0.00s
+2026-07-02 16:21:17 INFO MainThread METRIC market_cycle_result score=-23.23 bull_score=21.57 bear_score=44.8 delta_score=-6.85 regime=酝酿期 allow_trade=True attack_level=轻仓试错 history_days=10
+2026-07-02 16:21:17 INFO MainThread START write_input_json
+2026-07-02 16:21:17 INFO MainThread DONE write_input_json duration=0.00s
+2026-07-02 16:21:17 INFO MainThread START write_result_json
+2026-07-02 16:21:17 INFO MainThread DONE write_result_json duration=0.00s
+2026-07-02 16:21:17 INFO MainThread START write_market_cycle_decision_trace_csv
+2026-07-02 16:21:17 INFO MainThread DONE write_market_cycle_decision_trace_csv duration=0.00s
+2026-07-02 16:21:17 INFO MainThread START write_manifest_json
+2026-07-02 16:21:17 INFO MainThread DONE write_manifest_json duration=0.00s
+2026-07-02 16:21:17 INFO MainThread DONE market_cycle_job duration=27.21s trade_date=2026-06-26 output_dir=outputs/20260626/1_market_cycle

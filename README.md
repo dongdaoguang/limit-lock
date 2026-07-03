@@ -28,6 +28,18 @@ PYTHONPATH=src python3 scripts/run_intraday_candidates.py --date 2026-06-30 --ou
 PYTHONPATH=src python3 scripts/run_candidate_validation.py --selection-date 2026-06-30 --validation-date 2026-07-01 --output-root outputs
 ```
 
+市场周期工具也支持按日期区间批量跑，并自动跳过周末和涨停/跌停/炸板池均为空的非交易日：
+
+```bash
+PYTHONPATH=src python3 scripts/run_market_cycle.py --start-date 2026-06-28 --end-date 2026-07-02 --output-root outputs
+```
+
+如果你明确想强制跑某个日期，可以加：
+
+```bash
+PYTHONPATH=src python3 scripts/run_market_cycle.py --date 2026-06-28 --output-root outputs --no-skip-non-trading-days
+```
+
 连板晋级率统计可以随时增量更新：
 
 ```bash
@@ -56,6 +68,8 @@ PYTHONPATH=src python3 scripts/run_market_cycle.py --date 2026-06-30 --output-ro
 --max-workers 4
 --log-level INFO
 --refresh-market-snapshot
+--start-date 2026-06-28 --end-date 2026-07-02
+--no-skip-non-trading-days
 ```
 
 作用：
@@ -63,7 +77,8 @@ PYTHONPATH=src python3 scripts/run_market_cycle.py --date 2026-06-30 --output-ro
 - 获取涨停池、跌停池、炸板池。
 - 获取全市场快照与市场宽度。
 - 获取指数成交额快照。
-- 判断市场周期、攻击强度、是否允许交易、建议仓位。
+- 判断短线情绪小周期、攻击强度、是否允许交易、建议仓位。
+- 判断市场环境大周期，并作为总仓位上限和策略白名单过滤器。
 
 主要输出目录：
 
@@ -83,6 +98,16 @@ previous_limit_feedback.csv
 market_breadth_snapshot.csv
 index_turnover_snapshot.csv
 market_cycle_decision_trace.csv
+```
+
+`result.json` 中同时包含：
+
+```text
+regime / score                         短线情绪小周期
+macro_regime / macro_score             市场环境大周期
+macro_position_limit                   大周期总仓位上限
+max_position_pct                       min(小周期建议仓位, 大周期仓位上限)
+signals.macro_cycle                    大周期 M1-M5 因子、平滑值、得分和历史路径
 ```
 
 下游依赖：

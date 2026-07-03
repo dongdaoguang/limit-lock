@@ -1,0 +1,326 @@
+{
+  "acceleration_score": 74.43,
+  "allow_trade": true,
+  "attack_level": "轻仓试错",
+  "bear_score": 0.0,
+  "blocked_reasons": [],
+  "bull_score": 64.76,
+  "climax_days_count": 0,
+  "delta_score": 80.76,
+  "ema_score": 21.21,
+  "ice_days_count": 0,
+  "macro_delta_score": -1.61,
+  "macro_position_limit": 0.15,
+  "macro_regime": "震荡衰退市",
+  "macro_score": 40.11,
+  "max_position_pct": 0.08,
+  "module": "market_cycle",
+  "next_context": {
+    "acceleration_score": 74.43,
+    "allow_trade": true,
+    "attack_level": "轻仓试错",
+    "bear_score": 0.0,
+    "blocked_reasons": [],
+    "bull_score": 64.76,
+    "climax_days_count": 0,
+    "data_quality": {
+      "all_a_snapshot_rows": 5530,
+      "date_matches_request": true,
+      "detected_limit_down_closed_rows": 46,
+      "detected_limit_down_rows": 88,
+      "failed_limit_pool_available": true,
+      "failed_limit_pool_rows": 43,
+      "limit_down_pool_rows": 3,
+      "limit_pool_available": true,
+      "limit_pool_rows": 145,
+      "previous_index_turnover_local_available": true,
+      "previous_index_turnover_rows": 4,
+      "previous_premium_sample_size": 81,
+      "snapshot_fallback_used": false
+    },
+    "delta_score": 80.76,
+    "ema_score": 21.21,
+    "ice_days_count": 0,
+    "macro_cycle": {
+      "data_quality": {
+        "ma20_available": false,
+        "macro_above_ma20_count": null,
+        "macro_total_count": 4992,
+        "missing_factors": [
+          "M2_above_ma20_rate",
+          "M5_style_momentum_pct"
+        ],
+        "style_momentum_available": false
+      },
+      "delta_score": -1.61,
+      "factor_scores": {
+        "S1_volume": 43.53,
+        "S2_ma20_breadth": 50.0,
+        "S3_median_return": 32.0,
+        "S4_up_down_ratio": 12.81,
+        "S5_style_momentum": 50.0
+      },
+      "factor_values": {
+        "M1_volume_deviation": 1.179608,
+        "M2_above_ma20_rate": null,
+        "M3_median_return_pct": -0.54,
+        "M4_up_down_ratio": 0.66907,
+        "M5_style_momentum_pct": null
+      },
+      "history_path": [
+        {
+          "delta_score": 0.0,
+          "position_limit": 0.4,
+          "regime": "存量博弈市",
+          "score": 41.72,
+          "static_regime": "存量博弈市",
+          "trade_date": "2026-06-12"
+        },
+        {
+          "delta_score": -6.16,
+          "position_limit": 0.15,
+          "regime": "震荡衰退市",
+          "score": 35.56,
+          "static_regime": "震荡衰退市",
+          "trade_date": "2026-07-02"
+        },
+        {
+          "delta_score": -1.61,
+          "position_limit": 0.15,
+          "regime": "震荡衰退市",
+          "score": 40.11,
+          "static_regime": "震荡衰退市",
+          "trade_date": "2026-06-15"
+        }
+      ],
+      "position_limit": 0.15,
+      "previous_regime": "震荡衰退市",
+      "regime": "震荡衰退市",
+      "score": 40.11,
+      "smoothed_factors": {
+        "M1_volume_deviation": 0.961205,
+        "M2_above_ma20_rate": null,
+        "M3_median_return_pct": -0.54,
+        "M4_up_down_ratio": 0.66907,
+        "M5_style_momentum_pct": null
+      },
+      "static_regime": "震荡衰退市",
+      "strategy_whitelist": [
+        "低位首板试错",
+        "龙头龙回头低吸"
+      ]
+    },
+    "macro_delta_score": -1.61,
+    "macro_position_limit": 0.15,
+    "macro_regime": "震荡衰退市",
+    "macro_score": 40.11,
+    "market_regime": "酝酿期",
+    "market_score": 64.76,
+    "max_position_pct": 0.08,
+    "preferred_next_modules": [
+      "intraday_candidates"
+    ],
+    "previous_regime": "退潮期",
+    "risk_flags": [
+      "跌停家数偏高",
+      "晋级率偏低"
+    ],
+    "static_regime": "发酵期",
+    "trade_date": "2026-06-15",
+    "velocity_score": 87.1
+  },
+  "previous_regime": "退潮期",
+  "regime": "酝酿期",
+  "risk_flags": [
+    "跌停家数偏高",
+    "晋级率偏低"
+  ],
+  "score": 64.76,
+  "signals": {
+    "acceleration_score": 74.43,
+    "avg_next_day_premium_pct": -0.95,
+    "bear_delta": -56.0,
+    "bear_score": 0.0,
+    "bull_score": 64.76,
+    "climax_days_count": 0,
+    "component_scores": {
+      "acceleration_score": 74.43,
+      "bear_panic": 0.0,
+      "bull_attack": 64.76,
+      "delta_score": 80.76,
+      "ema_score": 21.21,
+      "sentiment_total": 64.76,
+      "velocity_score": 87.1
+    },
+    "delta_score": 80.76,
+    "ema_score": 21.21,
+    "factor_values": {
+      "F1_limit_up_rate": 0.041763,
+      "F2_seal_rate": 0.79375,
+      "F3_next_day_premium_pct": -0.95,
+      "F4_promotion_rate": 0.1235,
+      "F5_highest_boards": 3.0,
+      "F6_limit_down_rate": 0.014798,
+      "F7_high_board_negative_count": 0.0
+    },
+    "failed_limit_up_count": 33,
+    "failed_rate_pct": 20.62,
+    "high_board_negative_count": 0,
+    "high_score_days_count": 1,
+    "highest_consecutive_boards": 3,
+    "history_path": [
+      {
+        "acceleration_score": 0.0,
+        "delta_score": 0.0,
+        "regime": "退潮期",
+        "sentiment_total": -28.67,
+        "static_regime": "退潮期",
+        "trade_date": "2026-06-12",
+        "velocity_score": 0.0
+      },
+      {
+        "acceleration_score": 12.67,
+        "delta_score": 12.67,
+        "regime": "退潮期",
+        "sentiment_total": -16.0,
+        "static_regime": "发酵期",
+        "trade_date": "2026-07-02",
+        "velocity_score": 12.67
+      },
+      {
+        "acceleration_score": 74.43,
+        "delta_score": 80.76,
+        "regime": "酝酿期",
+        "sentiment_total": 64.76,
+        "static_regime": "发酵期",
+        "trade_date": "2026-06-15",
+        "velocity_score": 87.1
+      }
+    ],
+    "ice_days_count": 0,
+    "limit_down_count": 45,
+    "limit_up_count": 127,
+    "macro_cycle": {
+      "data_quality": {
+        "ma20_available": false,
+        "macro_above_ma20_count": null,
+        "macro_total_count": 4992,
+        "missing_factors": [
+          "M2_above_ma20_rate",
+          "M5_style_momentum_pct"
+        ],
+        "style_momentum_available": false
+      },
+      "delta_score": -1.61,
+      "factor_scores": {
+        "S1_volume": 43.53,
+        "S2_ma20_breadth": 50.0,
+        "S3_median_return": 32.0,
+        "S4_up_down_ratio": 12.81,
+        "S5_style_momentum": 50.0
+      },
+      "factor_values": {
+        "M1_volume_deviation": 1.179608,
+        "M2_above_ma20_rate": null,
+        "M3_median_return_pct": -0.54,
+        "M4_up_down_ratio": 0.66907,
+        "M5_style_momentum_pct": null
+      },
+      "history_path": [
+        {
+          "delta_score": 0.0,
+          "position_limit": 0.4,
+          "regime": "存量博弈市",
+          "score": 41.72,
+          "static_regime": "存量博弈市",
+          "trade_date": "2026-06-12"
+        },
+        {
+          "delta_score": -6.16,
+          "position_limit": 0.15,
+          "regime": "震荡衰退市",
+          "score": 35.56,
+          "static_regime": "震荡衰退市",
+          "trade_date": "2026-07-02"
+        },
+        {
+          "delta_score": -1.61,
+          "position_limit": 0.15,
+          "regime": "震荡衰退市",
+          "score": 40.11,
+          "static_regime": "震荡衰退市",
+          "trade_date": "2026-06-15"
+        }
+      ],
+      "position_limit": 0.15,
+      "previous_regime": "震荡衰退市",
+      "regime": "震荡衰退市",
+      "score": 40.11,
+      "smoothed_factors": {
+        "M1_volume_deviation": 0.961205,
+        "M2_above_ma20_rate": null,
+        "M3_median_return_pct": -0.54,
+        "M4_up_down_ratio": 0.66907,
+        "M5_style_momentum_pct": null
+      },
+      "static_regime": "震荡衰退市",
+      "strategy_whitelist": [
+        "低位首板试错",
+        "龙头龙回头低吸"
+      ]
+    },
+    "metadata": {
+      "data_quality": {
+        "all_a_snapshot_rows": 5530,
+        "date_matches_request": true,
+        "detected_limit_down_closed_rows": 46,
+        "detected_limit_down_rows": 88,
+        "failed_limit_pool_available": true,
+        "failed_limit_pool_rows": 43,
+        "limit_down_pool_rows": 3,
+        "limit_pool_available": true,
+        "limit_pool_rows": 145,
+        "previous_index_turnover_local_available": true,
+        "previous_index_turnover_rows": 4,
+        "previous_premium_sample_size": 81,
+        "snapshot_fallback_used": false
+      },
+      "limit_down_detected_closed_count": 42,
+      "limit_down_detected_from_snapshot_count": 76,
+      "limit_down_merged_count": 45,
+      "limit_down_pool_count": 3,
+      "macro_ma20_available": false,
+      "macro_ma20_sample_count": 0,
+      "macro_style_indexes_available": true,
+      "macro_total_count": 4992,
+      "previous_limit_up_count": 81,
+      "previous_market_turnover_source": "local_index_turnover_snapshot_csv",
+      "previous_trade_date": "2026-06-12",
+      "requested_trade_date": "2026-06-15",
+      "snapshot_main_board_count": 3041,
+      "source": "eastmoney_public_endpoints",
+      "universe": "main_board_10cm_ex_st"
+    },
+    "normalization_window_days": 3,
+    "normalized_factors": {
+      "F1_limit_up_rate": 100.0,
+      "F2_seal_rate": 100.0,
+      "F3_next_day_premium_pct": 54.26,
+      "F4_promotion_rate": 55.99,
+      "F5_highest_boards": 0.0,
+      "F6_limit_down_rate": 0.0,
+      "F7_high_board_negative_count": 0.0
+    },
+    "previous_regime": "退潮期",
+    "promotion_rate_pct": 12.35,
+    "sentiment_total": 64.76,
+    "static_regime": "发酵期",
+    "total_tradable_count": 3041.0,
+    "velocity_score": 87.1
+  },
+  "static_regime": "发酵期",
+  "status": "watch",
+  "summary": "市场周期为酝酿期，情绪分64.8，多头64.8/空头0.0/变化80.8，建议轻仓试错，风险：跌停家数偏高、晋级率偏低。",
+  "trade_date": "2026-06-15",
+  "velocity_score": 87.1
+}

@@ -1,4 +1,0 @@
-﻿trade_date,candidate_rank,candidate_status,code,name,theme_name,candidate_score,close_limit_probability,touch_limit_probability,promotion_probability,preliminary_score,kline_score,stock_role,kline_cycle_phase
-2026-06-29,1,watch,603032,德新科技,电池,72.9,33.56,36.56,33.56,72.0,74.0,theme_leader,launch_confirm
-2026-06-29,2,watch,000988,华工科技,自动化设,72.35,32.67,35.67,32.67,71.0,74.0,theme_leader,launch_confirm
-2026-06-29,3,watch,002653,海思科,化学制药,69.15,24.73,29.73,24.73,66.0,73.0,promotion_candidate,launch_confirm

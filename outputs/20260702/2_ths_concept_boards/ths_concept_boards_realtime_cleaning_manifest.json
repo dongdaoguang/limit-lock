@@ -1,0 +1,43 @@
+{
+  "classification_counts": {
+    "capital_operation": 5,
+    "company_concept": 26,
+    "earnings_event": 2,
+    "generic_macro_policy": 9,
+    "generic_policy_event": 17,
+    "industry_theme": 68,
+    "market_attribute": 16,
+    "medical_noise": 21,
+    "municipal_infra": 17,
+    "old_digital_hype": 19,
+    "oneoff_event_conflict": 7,
+    "policy_event": 1,
+    "too_broad_old_theme": 16,
+    "trading_state": 5,
+    "unknown": 117,
+    "weak_agri_food": 10,
+    "weak_service_channel": 13,
+    "weak_social_event": 17
+  },
+  "cleaning_version": "2026-07-03-v2",
+  "csv_files": {
+    "deleted": "outputs/20260702/2_ths_concept_boards/ths_concept_boards_realtime_deleted.csv",
+    "final": "outputs/20260702/2_ths_concept_boards/ths_concept_boards_realtime_final.csv"
+  },
+  "deleted_count": 200,
+  "final_count": 186,
+  "input_csv": "outputs/20260702/2_ths_concept_boards/ths_concept_boards_realtime.csv",
+  "keep_count": 70,
+  "keep_status_counts": {
+    "exclude": 200,
+    "keep": 70,
+    "review": 116
+  },
+  "note": "清洗过程不修改 concept_name；只输出最终结果和删除记录两个 CSV。",
+  "package": "ths_concept_board_cleaning",
+  "period": "realtime",
+  "review_count": 116,
+  "row_count": 386,
+  "rule_doc": "docs/concept_board_cleaning_rules.md",
+  "trade_date": "2026-07-02"
+}

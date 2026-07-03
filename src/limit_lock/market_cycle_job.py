@@ -15,7 +15,7 @@ import urllib.request
 import logging
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -166,7 +166,7 @@ class EastmoneyMarketDataFetcher:
         }
 
     def fetch_index_turnover_snapshot(self) -> dict[str, Any]:
-        rows = fetch_tencent_index_quote_rows(["sh000001", "sz399001"])
+        rows = fetch_tencent_index_quote_rows(["sh000001", "sz399001", "sz399303", "sh000300"])
         return {"rows": rows, "source": "tencent_index_quote"}
 
     def fetch_index_snapshot(self) -> dict[str, Any]:
@@ -326,16 +326,33 @@ class DailyMarketCycleJob:
             "build_market_cycle_input",
             lambda: build_market_breadth_input(trade_date, payloads),
         )
+        market_input = self._run_logged_step(
+            "build_market_big_cycle_input",
+            lambda: enrich_market_breadth_input_with_macro_context(
+                market_input,
+                payloads,
+                output_root,
+                trade_date,
+            ),
+        )
+        history_inputs = self._run_logged_step(
+            "load_market_cycle_history_inputs",
+            lambda: load_market_cycle_history_inputs(output_root, market_input.trade_date),
+        )
         result = self._run_logged_step(
             "analyze_market_cycle",
-            lambda: self.analyzer.analyze(market_input),
+            lambda: self.analyzer.analyze(market_input, history_inputs),
         )
         self.logger.info(
-            "METRIC market_cycle_result score=%s regime=%s allow_trade=%s attack_level=%s",
+            "METRIC market_cycle_result score=%s bull_score=%s bear_score=%s delta_score=%s regime=%s allow_trade=%s attack_level=%s history_days=%s",
             result.score,
+            result.bull_score,
+            result.bear_score,
+            result.delta_score,
             result.regime,
             result.allow_trade,
             result.attack_level,
+            len(history_inputs),
         )
 
         input_path = output_dir / "input.json"
@@ -741,6 +758,194 @@ def build_market_breadth_input(
             "previous_market_turnover_source": index_metrics.get("previous_market_turnover_source"),
         },
     )
+
+
+def enrich_market_breadth_input_with_macro_context(
+    market_input: MarketBreadthInput,
+    payloads: dict[str, Any],
+    output_root: str | Path,
+    requested_trade_date: str,
+) -> MarketBreadthInput:
+    current_rows = normalize_market_breadth_snapshot_rows(
+        requested_trade_date,
+        payloads.get("all_a_snapshot", {}),
+    )
+    tradable_rows = filter_macro_tradable_rows(current_rows)
+    total_count = len(tradable_rows)
+    change_values = [
+        to_float(row.get("change_pct"))
+        for row in tradable_rows
+        if to_float(row.get("change_pct")) is not None
+    ]
+    up_count = sum(1 for value in change_values if value and value > 0)
+    down_count = sum(1 for value in change_values if value and value < 0)
+    median_return = median_float(change_values)
+    above_ma20_count, ma20_sample_count = count_above_ma20_from_snapshots(
+        output_root,
+        requested_trade_date,
+        tradable_rows,
+    )
+    macro_index_closes = extract_macro_index_closes(payloads.get("index_snapshot", {}))
+    metadata = {
+        **market_input.metadata,
+        "macro_total_count": total_count,
+        "macro_ma20_sample_count": ma20_sample_count,
+        "macro_ma20_available": above_ma20_count is not None,
+        "macro_style_indexes_available": all(
+            macro_index_closes.get(key) is not None for key in ("gz2000_close", "hs300_close")
+        ),
+    }
+    return replace(
+        market_input,
+        macro_total_count=total_count,
+        macro_above_ma20_count=above_ma20_count,
+        macro_median_return_pct=median_return,
+        macro_up_count=up_count,
+        macro_down_count=down_count,
+        macro_gz2000_close=macro_index_closes.get("gz2000_close"),
+        macro_hs300_close=macro_index_closes.get("hs300_close"),
+        metadata=metadata,
+    )
+
+
+def filter_macro_tradable_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        row
+        for row in rows
+        if row.get("market_segment") != "beijing_exchange"
+        and not is_truthy(row.get("is_st_or_delisting"))
+        and to_float(row.get("latest_price")) is not None
+        and to_float(row.get("change_pct")) is not None
+    ]
+
+
+def is_truthy(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    if value is None:
+        return False
+    return str(value).strip().lower() in {"1", "true", "yes", "y"}
+
+
+def median_float(values: list[float | None]) -> float | None:
+    known = sorted(value for value in values if value is not None)
+    if not known:
+        return None
+    middle = len(known) // 2
+    if len(known) % 2:
+        return round(known[middle], 4)
+    return round((known[middle - 1] + known[middle]) / 2, 4)
+
+
+def count_above_ma20_from_snapshots(
+    output_root: str | Path,
+    trade_date: str,
+    current_rows: list[dict[str, Any]],
+) -> tuple[int | None, int]:
+    history_rows_by_date = load_recent_market_breadth_snapshot_rows(output_root, trade_date, 19)
+    close_history: dict[str, list[float]] = {}
+    for _, rows in history_rows_by_date:
+        for row in filter_macro_tradable_rows(rows):
+            code = str(row.get("code", ""))
+            close = to_float(row.get("latest_price"))
+            if code and close is not None:
+                close_history.setdefault(code, []).append(close)
+
+    above_count = 0
+    sample_count = 0
+    for row in current_rows:
+        code = str(row.get("code", ""))
+        close = to_float(row.get("latest_price"))
+        if not code or close is None:
+            continue
+        closes = [*close_history.get(code, []), close]
+        if len(closes) < 20:
+            continue
+        ma20 = sum(closes[-20:]) / 20
+        sample_count += 1
+        if close > ma20:
+            above_count += 1
+    if sample_count == 0:
+        return None, 0
+    return above_count, sample_count
+
+
+def load_recent_market_breadth_snapshot_rows(
+    output_root: str | Path,
+    trade_date: str,
+    limit: int,
+) -> list[tuple[str, list[dict[str, Any]]]]:
+    root = Path(output_root)
+    if not root.exists():
+        return []
+    current_compact_date = compact_date(trade_date)
+    snapshot_paths = []
+    for child in root.iterdir():
+        if not child.is_dir():
+            continue
+        date_name = child.name
+        if not (date_name.isdigit() and len(date_name) == 8):
+            continue
+        if date_name >= current_compact_date:
+            continue
+        path = child / "1_market_cycle" / "market_breadth_snapshot.csv"
+        if path.exists():
+            snapshot_paths.append((date_name, path))
+    result = []
+    for date_name, path in sorted(snapshot_paths)[-limit:]:
+        try:
+            with path.open(encoding="utf-8-sig", newline="") as file:
+                rows = list(csv.DictReader(file))
+            result.append((date_name, rows))
+        except OSError:
+            continue
+    return result
+
+
+def extract_macro_index_closes(index_snapshot: dict[str, Any]) -> dict[str, float | None]:
+    rows = index_snapshot.get("rows") or []
+    by_symbol = {row.get("index_symbol"): row for row in rows}
+    return {
+        "gz2000_close": to_float(by_symbol.get("sz399303", {}).get("latest_price")),
+        "hs300_close": to_float(by_symbol.get("sh000300", {}).get("latest_price")),
+    }
+
+
+def load_market_cycle_history_inputs(
+    output_root: str | Path,
+    trade_date: str,
+    limit: int = 60,
+) -> list[MarketBreadthInput]:
+    root = Path(output_root)
+    if not root.exists():
+        return []
+    current_compact_date = compact_date(trade_date)
+    history_paths = []
+    for child in root.iterdir():
+        if not child.is_dir():
+            continue
+        date_name = child.name
+        if not (date_name.isdigit() and len(date_name) == 8):
+            continue
+        if date_name >= current_compact_date:
+            continue
+        input_path = child / "1_market_cycle" / "input.json"
+        if input_path.exists():
+            history_paths.append((date_name, input_path))
+    inputs = []
+    for _, input_path in sorted(history_paths)[-limit:]:
+        try:
+            payload = json.loads(input_path.read_text(encoding="utf-8"))
+            inputs.append(market_breadth_input_from_dict(payload))
+        except (OSError, TypeError, ValueError, json.JSONDecodeError):
+            continue
+    return inputs
+
+
+def market_breadth_input_from_dict(payload: dict[str, Any]) -> MarketBreadthInput:
+    fields = MarketBreadthInput.__dataclass_fields__
+    values = {key: payload[key] for key in fields if key in payload}
+    return MarketBreadthInput(**values)
 
 
 def build_data_quality(
@@ -1901,151 +2106,274 @@ def save_market_cycle_decision_trace_csv(
 
 def build_market_cycle_decision_trace_rows(result: MarketCycleResult) -> list[dict[str, Any]]:
     signals = result.signals or {}
-    component_scores = signals.get("component_scores", {})
-    rows = [
-        decision_component_row(
-            result.trade_date,
-            1,
-            "limit_up_heat",
-            "涨停热度",
-            "主板10cm涨停家数，反映短线赚钱效应和打板生态活跃度",
-            signals.get("limit_up_count"),
-            component_scores.get("limit_up_heat"),
-            20,
-            ">=90:20；65-89:17；45-64:14；30-44:10；15-29:6；<15:2",
+    factor_values = signals.get("factor_values", {})
+    normalized_factors = signals.get("normalized_factors", {})
+    factor_specs = [
+        (
+            "F1_limit_up_rate",
+            "F1 涨停率",
+            "今日涨停家数 / 可交易样本数，衡量绝对进攻动能",
+            "归一化后进入多头指数，权重25%",
         ),
-        decision_component_row(
-            result.trade_date,
-            2,
-            "risk_pressure",
-            "风险压力",
-            "由跌停家数、炸板率、高位股负反馈共同扣分，反映亏钱效应",
-            format_multi_value(
-                {
-                    "limit_down_count": signals.get("limit_down_count"),
-                    "failed_rate_pct": signals.get("failed_rate_pct"),
-                    "high_board_negative_count": signals.get("high_board_negative_count"),
-                }
-            ),
-            component_scores.get("risk_pressure"),
-            20,
-            "基础20分；跌停>=20扣10/>=10扣7/>=5扣4；炸板率>=45扣8/>=35扣6/>=25扣3；高标负反馈>=5扣5/>=3扣3/>=1扣1",
+        (
+            "F2_seal_rate",
+            "F2 封板率",
+            "涨停家数 / (涨停家数 + 炸板家数)，衡量封板质量",
+            "归一化后进入多头指数，权重15%",
         ),
-        decision_component_row(
-            result.trade_date,
-            3,
-            "height",
-            "连板高度",
-            "最高连板高度，反映短线情绪的空间打开程度",
-            signals.get("highest_consecutive_boards"),
-            component_scores.get("height"),
-            15,
-            ">=7:15；5-6:13；4:10；3:7；2:4；<=1:1",
+        (
+            "F3_next_day_premium_pct",
+            "F3 昨日涨停今表现",
+            "昨日涨停股今日平均涨跌幅，衡量打板次日赚钱效应",
+            "归一化后进入多头指数，权重25%",
         ),
-        decision_component_row(
-            result.trade_date,
-            4,
-            "premium",
-            "次日溢价",
-            "昨日涨停股今日平均涨跌幅，反映接力资金是否愿意给溢价",
-            signals.get("avg_next_day_premium_pct"),
-            component_scores.get("premium"),
-            15,
-            "缺失:7；>=4:15；2-3.99:12；0-1.99:9；-2至-0.01:5；<-2:1",
+        (
+            "F4_promotion_rate",
+            "F4 连板晋级率",
+            "昨日涨停股今日继续涨停比例，衡量接力意愿",
+            "归一化后进入多头指数，权重20%",
         ),
-        decision_component_row(
-            result.trade_date,
-            5,
-            "breadth",
-            "市场宽度",
-            "主板10cm样本上涨占比，反映市场整体扩散程度",
-            signals.get("breadth_ratio"),
-            component_scores.get("breadth"),
-            10,
-            "缺失:5；>=0.65:10；0.55-0.6499:8；0.45-0.5499:6；0.35-0.4499:3；<0.35:1",
+        (
+            "F5_highest_boards",
+            "F5 最高连板高度",
+            "今日最高连续涨停天数，衡量情绪空间",
+            "归一化后进入多头指数，权重15%",
         ),
-        decision_component_row(
-            result.trade_date,
-            6,
-            "turnover",
-            "成交额变化",
-            "两市成交额相对前一交易日变化，反映增量资金或缩量压力",
-            signals.get("turnover_change_pct"),
-            component_scores.get("turnover"),
-            10,
-            "缺失:5；>=15:10；5-14.99:8；-5至4.99:6；-15至-5.01:3；<-15:1",
+        (
+            "F6_limit_down_rate",
+            "F6 跌停率",
+            "今日跌停家数 / 可交易样本数，衡量空头恐慌",
+            "归一化后进入空头指数，权重56%",
         ),
-        decision_component_row(
-            result.trade_date,
-            7,
-            "index",
-            "指数环境",
-            "上证指数涨跌幅，反映大盘背景是否配合短线进攻",
-            signals.get("index_change_pct"),
-            component_scores.get("index"),
-            10,
-            "缺失:5；>=1.5:10；0.3-1.49:8；-0.5至0.29:6；-1.5至-0.51:3；<-1.5:1",
+        (
+            "F7_high_board_negative_count",
+            "F7 高位负反馈",
+            "昨日高位连板股今日重挫家数，衡量亏钱效应扩散",
+            "归一化后进入空头指数，权重44%",
         ),
     ]
+    rows = []
+    for sequence, (indicator, name, meaning, rule) in enumerate(factor_specs, start=1):
+        raw_value = factor_values.get(indicator)
+        norm_value = normalized_factors.get(indicator)
+        rows.append(
+            decision_component_row(
+                result.trade_date,
+                sequence,
+                indicator,
+                name,
+                meaning,
+                raw_value,
+                norm_value,
+                100,
+                f"过去60个交易日滚动Min-Max归一化；{rule}",
+            )
+        )
     total_score = result.score
     risk_flags_text = "、".join(result.risk_flags) if result.risk_flags else "无"
-    severe_count = count_severe_risk_flags(result.risk_flags)
+    macro_cycle = signals.get("macro_cycle", {})
+    macro_factor_values = macro_cycle.get("factor_values", {})
+    macro_smoothed_factors = macro_cycle.get("smoothed_factors", {})
+    macro_factor_scores = macro_cycle.get("factor_scores", {})
     rows.extend(
         [
             decision_summary_row(
                 result.trade_date,
                 8,
+                "bull_score",
+                "多头进攻指数",
+                "F1-F5归一化后按权重加总",
+                format_multi_value(
+                    {
+                        "F1": normalized_factors.get("F1_limit_up_rate"),
+                        "F2": normalized_factors.get("F2_seal_rate"),
+                        "F3": normalized_factors.get("F3_next_day_premium_pct"),
+                        "F4": normalized_factors.get("F4_promotion_rate"),
+                        "F5": normalized_factors.get("F5_highest_boards"),
+                    }
+                ),
+                result.bull_score,
+                100,
+                "0.25*F1 + 0.15*F2 + 0.25*F3 + 0.20*F4 + 0.15*F5",
+                f"多头进攻指数为{result.bull_score}",
+                result.bull_score,
+            ),
+            decision_summary_row(
+                result.trade_date,
+                9,
+                "bear_score",
+                "空头恐慌指数",
+                "F6-F7归一化后按权重加总",
+                format_multi_value(
+                    {
+                        "F6": normalized_factors.get("F6_limit_down_rate"),
+                        "F7": normalized_factors.get("F7_high_board_negative_count"),
+                    }
+                ),
+                result.bear_score,
+                100,
+                "0.56*F6 + 0.44*F7",
+                f"空头恐慌指数为{result.bear_score}",
+                result.bear_score,
+            ),
+            decision_summary_row(
+                result.trade_date,
+                10,
+                "sentiment_total",
+                "情绪综合得分",
+                "多头进攻指数减空头恐慌指数，理论区间[-100,100]",
+                format_multi_value(
+                    {
+                        "bull_score": result.bull_score,
+                        "bear_score": result.bear_score,
+                        "delta_score": result.delta_score,
+                        "normalization_window_days": signals.get("normalization_window_days"),
+                    }
+                ),
+                total_score,
+                100,
+                "S_total = S_bull - S_bear；delta = 今日S_total - 前一交易日S_total",
+                f"情绪综合得分为{total_score}，较前一交易日变化{result.delta_score}",
+                total_score,
+            ),
+            decision_summary_row(
+                result.trade_date,
+                11,
+                "history_path_factors",
+                "历史路径因子",
+                "讨论3新增的路径依赖特征，用于防止周期状态频繁闪烁",
+                format_multi_value(
+                    {
+                        "previous_regime": signals.get("previous_regime"),
+                        "static_regime": signals.get("static_regime"),
+                        "ema_score": signals.get("ema_score"),
+                        "velocity_score": signals.get("velocity_score"),
+                        "acceleration_score": signals.get("acceleration_score"),
+                        "ice_days_count": signals.get("ice_days_count"),
+                        "climax_days_count": signals.get("climax_days_count"),
+                    }
+                ),
+                "",
+                "",
+                "EMA(3)平滑；velocity=S_t-EMA_{t-1}；acceleration=velocity_t-velocity_{t-1}；最终状态受上一状态转移约束",
+                f"上一连续状态为{signals.get('previous_regime')}，静态候选为{signals.get('static_regime')}，最终进入{result.regime}",
+                format_multi_value(
+                    {
+                        "previous_regime": signals.get("previous_regime"),
+                        "static_regime": signals.get("static_regime"),
+                        "final_regime": result.regime,
+                    }
+                ),
+            ),
+            decision_summary_row(
+                result.trade_date,
+                12,
                 "risk_flags",
                 "风险标记",
-                "根据晋级率、负溢价、炸板率、指数、高位股反馈等触发风险提示",
+                "根据跌停、炸板、晋级、负溢价、高位反馈和情绪斜率触发风险提示",
                 risk_flags_text,
                 "",
                 "",
-                "跌停>=10；炸板率>=35%；晋级率<25%；昨日涨停平均溢价<-2%；成交额变化<-15%；高标负反馈>=3；指数<=-1.5%",
+                "跌停>=10；炸板率>=35%；晋级率<25%；昨日涨停平均溢价<-2%；高标负反馈>=3；空头>=70；delta<=-20",
                 f"触发风险标记：{risk_flags_text}",
                 risk_flags_text,
             ),
             decision_summary_row(
                 result.trade_date,
-                9,
-                "total_score",
-                "总分",
-                "七个组件分数加总，满分100分",
-                total_score,
-                total_score,
-                100,
-                "总分 = 涨停热度 + 风险压力 + 连板高度 + 次日溢价 + 市场宽度 + 成交额变化 + 指数环境",
-                f"组件分数合计为{total_score}",
-                total_score,
-            ),
-            decision_summary_row(
-                result.trade_date,
-                10,
+                13,
                 "regime",
                 "周期判断",
-                "根据总分和严重风险标记数量判断市场周期",
-                format_multi_value({"score": total_score, "severe_risk_count": severe_count}),
+                "根据S_total、delta、EMA速度/加速度、上一周期状态和高位负反馈映射五阶段情绪周期",
+                format_multi_value(
+                    {
+                        "sentiment_total": total_score,
+                        "bull_score": result.bull_score,
+                        "bear_score": result.bear_score,
+                        "delta_score": result.delta_score,
+                        "bear_delta": signals.get("bear_delta"),
+                        "velocity_score": signals.get("velocity_score"),
+                        "acceleration_score": signals.get("acceleration_score"),
+                    }
+                ),
                 "",
                 "",
-                ">=78且无严重风险:主升；>=62且严重风险<=1:修复；>=45:混沌；>=30:退潮；<30:冰点",
-                f"总分{total_score}，严重风险{severe_count}个，判定为{result.regime}",
+                "退潮不能直接跳高潮；冰点需多头脉冲进入酝酿；酝酿失败退冰点；发酵遇大面转退潮；高潮转弱进退潮",
+                f"情绪分{total_score}，delta={result.delta_score}，速度={signals.get('velocity_score')}，判定为{result.regime}",
                 result.regime,
             ),
             decision_summary_row(
                 result.trade_date,
-                11,
+                14,
+                "macro_cycle",
+                "大周期环境",
+                "市场环境大周期，作为短线打板状态机的总仓位与策略白名单过滤器",
+                format_multi_value(
+                    {
+                        "macro_regime": macro_cycle.get("regime"),
+                        "previous_macro": macro_cycle.get("previous_regime"),
+                        "static_macro": macro_cycle.get("static_regime"),
+                        "macro_score": macro_cycle.get("score"),
+                        "macro_delta": macro_cycle.get("delta_score"),
+                        "position_limit": macro_cycle.get("position_limit"),
+                    }
+                ),
+                macro_cycle.get("score"),
+                100,
+                "S_macro=0.25*S1+0.30*S2+0.15*S3+0.15*S4+0.15*S5；双阈值滞后: 入牛>58/出牛<50/入熊<30/出熊>38",
+                f"大周期为{macro_cycle.get('regime')}，总仓位上限{macro_cycle.get('position_limit')}",
+                format_multi_value(
+                    {
+                        "regime": macro_cycle.get("regime"),
+                        "position_limit": macro_cycle.get("position_limit"),
+                        "strategy_whitelist": ",".join(macro_cycle.get("strategy_whitelist", [])),
+                    }
+                ),
+            ),
+            decision_summary_row(
+                result.trade_date,
+                15,
+                "macro_factors",
+                "大周期因子",
+                "M1量能偏离、M2 MA20宽度、M3中位涨跌、M4强弱比、M5小盘相对动能",
+                format_multi_value(
+                    {
+                        "M1": macro_factor_values.get("M1_volume_deviation"),
+                        "M2": macro_factor_values.get("M2_above_ma20_rate"),
+                        "M3": macro_factor_values.get("M3_median_return_pct"),
+                        "M4": macro_factor_values.get("M4_up_down_ratio"),
+                        "M5": macro_factor_values.get("M5_style_momentum_pct"),
+                    }
+                ),
+                format_multi_value(macro_factor_scores),
+                100,
+                "原始因子先SMA5平滑再规则打分；历史不足的M2/M5使用中性50分并记录data_quality",
+                format_multi_value(
+                    {
+                        "M1_smooth": macro_smoothed_factors.get("M1_volume_deviation"),
+                        "M2_smooth": macro_smoothed_factors.get("M2_above_ma20_rate"),
+                        "M3_smooth": macro_smoothed_factors.get("M3_median_return_pct"),
+                        "M4_smooth": macro_smoothed_factors.get("M4_up_down_ratio"),
+                        "M5_smooth": macro_smoothed_factors.get("M5_style_momentum_pct"),
+                    }
+                ),
+                format_multi_value(macro_factor_scores),
+            ),
+            decision_summary_row(
+                result.trade_date,
+                16,
                 "trade_policy",
                 "交易策略",
-                "根据周期与风险标记输出攻击级别、是否允许交易、单票仓位上限",
+                "根据小周期、风险标记和大周期仓位上限输出攻击级别、是否允许交易、单票仓位上限",
                 format_multi_value(
                     {
                         "regime": result.regime,
+                        "macro_regime": macro_cycle.get("regime"),
                         "risk_flags": risk_flags_text,
                     }
                 ),
                 "",
                 "",
-                "主升:积极出手20%；修复:标准出手15%；混沌:轻仓试错8%(风险>=3则防守)；退潮:防守；冰点:空仓",
+                "最终仓位=min(小周期建议仓位, 大周期仓位上限)；大周期系统熊市强制空仓",
                 f"{result.regime}周期，建议{result.attack_level}，allow_trade={result.allow_trade}，max_position_pct={result.max_position_pct}",
                 format_multi_value(
                     {
@@ -2118,7 +2446,7 @@ def decision_summary_row(
 
 
 def count_severe_risk_flags(risk_flags: list[str]) -> int:
-    severe_flags = {"昨日涨停负溢价", "高位股负反馈", "指数大跌"}
+    severe_flags = {"昨日涨停负溢价", "高位股负反馈"}
     return len(severe_flags.intersection(risk_flags))
 
 
@@ -2311,8 +2639,11 @@ def normalize_index_turnover_snapshot_rows(
 
 
 def summarize_index_turnover_snapshot(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    total_amount_yuan = sum(to_float(row.get("amount_yuan")) or 0 for row in rows)
     by_symbol = {row.get("index_symbol"): row for row in rows}
+    total_amount_yuan = sum(
+        to_float(by_symbol.get(symbol, {}).get("amount_yuan")) or 0
+        for symbol in ("sh000001", "sz399001")
+    )
     return {
         "row_count": len(rows),
         "market_turnover_yuan": round(total_amount_yuan, 2),

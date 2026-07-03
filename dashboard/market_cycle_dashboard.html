@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>市场周期可视化</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #23272f;
+      --muted: #858b96;
+      --panel: #ffffff;
+      --page: #f5f6f8;
+      --line: #20242a;
+      --blue: #2d7ff9;
+      --border: #e7e9ee;
+      --shadow: 0 14px 32px rgba(35, 39, 47, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    main {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      text-align: right;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 20px 22px 22px;
+    }
+
+    .cardHead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 720;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .latest {
+      text-align: right;
+      min-width: 150px;
+    }
+
+    .latestValue {
+      font-size: 28px;
+      font-weight: 780;
+      line-height: 1;
+    }
+
+    .latestLabel {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chartWrap {
+      width: 100%;
+      height: 430px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+    }
+
+    .bandLabel {
+      fill: rgba(255, 255, 255, 0.92);
+      font-size: 18px;
+      font-weight: 680;
+    }
+
+    .bandRange {
+      fill: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .axisText {
+      fill: #858b96;
+      font-size: 13px;
+      font-weight: 620;
+    }
+
+    .yAxisLine,
+    .yTickLine {
+      stroke: rgba(91, 99, 114, 0.45);
+      stroke-width: 1;
+      shape-rendering: crispEdges;
+    }
+
+    .yAxisText {
+      fill: #6f7785;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .scoreLine {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .point {
+      fill: var(--line);
+      stroke: #fff;
+      stroke-width: 2;
+    }
+
+    .empty {
+      display: none;
+      padding: 26px;
+      border: 1px dashed #ccd1da;
+      border-radius: 8px;
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 8px;
+      background: #eef2f7;
+      color: #5d6572;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .note b {
+      color: var(--blue);
+    }
+
+    @media (max-width: 720px) {
+      main {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 16px;
+      }
+
+      header,
+      .cardHead {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .meta,
+      .latest {
+        text-align: left;
+      }
+
+      .chartWrap {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>市场周期可视化</h1>
+      </div>
+      <div class="meta">
+        <div id="dateRange">读取中</div>
+        <div id="dataRoot"></div>
+      </div>
+    </header>
+
+    <div id="empty" class="empty">没有找到 `outputs/*/1_market_cycle/result.json`，请先运行市场周期脚本。</div>
+
+    <section class="grid">
+      <article class="card">
+        <div class="cardHead">
+          <div>
+            <h2 class="title">市场环境周期分数</h2>
+            <div class="subtitle">大周期 macro_score，刷新页面会重新扫描 outputs</div>
+          </div>
+          <div class="latest">
+            <div id="macroValue" class="latestValue">--</div>
+            <div id="macroLabel" class="latestLabel">--</div>
+          </div>
+        </div>
+        <div class="chartWrap">
+          <svg id="macroChart" role="img" aria-label="市场环境周期分数"></svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="cardHead">
+          <div>
+            <h2 class="title">短线情绪周期分数</h2>
+            <div class="subtitle">小周期 sentiment_score，来自 result.score</div>
+          </div>
+          <div class="latest">
+            <div id="sentimentValue" class="latestValue">--</div>
+            <div id="sentimentLabel" class="latestLabel">--</div>
+          </div>
+        </div>
+        <div class="chartWrap">
+          <svg id="sentimentChart" role="img" aria-label="短线情绪周期分数"></svg>
+        </div>
+      </article>
+    </section>
+
+    <div class="note">
+      <b>解读</b>
+      大周期决定总仓位和策略白名单，小周期决定短线情绪阶段。新增一天数据后，只要对应目录下有
+      `1_market_cycle/result.json`，刷新本页面即可更新图表。
+    </div>
+  </main>
+
+  <script>
+    const macroBands = [
+      { label: "增量题材牛", min: 58, max: 100, color: "#ff7f43" },
+      { label: "存量博弈市", min: 40, max: 58, color: "#ffad83" },
+      { label: "震荡衰退市", min: 30, max: 40, color: "#ffc8aa" },
+      { label: "系统熊市期", min: 0, max: 30, color: "#3fcfc4" }
+    ];
+
+    const sentimentBands = [
+      { label: "高潮", min: 50, max: 100, color: "#ff7f43" },
+      { label: "发酵", min: 10, max: 50, color: "#ffad83" },
+      { label: "酝酿", min: -20, max: 10, color: "#ffc8aa" },
+      { label: "退潮", min: -40, max: -20, color: "#9ee5dd" },
+      { label: "冰点", min: -100, max: -40, color: "#3fcfc4" }
+    ];
+
+    function fmtScore(value) {
+      return Number.isFinite(value) ? value.toFixed(2) : "--";
+    }
+
+    function fmtBandValue(value) {
+      return Number.isInteger(value) ? String(value) : value.toFixed(1);
+    }
+
+    function bandRangeText(band) {
+      return `${fmtBandValue(band.min)}-${fmtBandValue(band.max)}`;
+    }
+
+    function bandBoundaryTicks(bands) {
+      const values = [];
+      for (const band of bands) {
+        values.push(band.max, band.min);
+      }
+      return [...new Set(values)].sort((a, b) => b - a);
+    }
+
+    function shortDate(value) {
+      return value ? value.slice(5).replace("-", "/") : "";
+    }
+
+    function scaleX(index, count, left, width) {
+      if (count <= 1) return left + width / 2;
+      return left + (index / (count - 1)) * width;
+    }
+
+    function scaleY(value, min, max, top, height) {
+      const clamped = Math.max(min, Math.min(max, value));
+      return top + ((max - clamped) / (max - min)) * height;
+    }
+
+    function linePath(points) {
+      return points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(" ");
+    }
+
+    function renderChart(svg, rows, options) {
+      const width = svg.clientWidth || 1000;
+      const height = svg.clientHeight || 430;
+      const left = 62;
+      const right = 14;
+      const top = 10;
+      const bottom = 44;
+      const plotWidth = width - left - right;
+      const plotHeight = height - top - bottom;
+      const ns = "http://www.w3.org/2000/svg";
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.innerHTML = "";
+
+      for (const band of options.bands) {
+        const y1 = scaleY(band.max, options.min, options.max, top, plotHeight);
+        const y2 = scaleY(band.min, options.min, options.max, top, plotHeight);
+        const rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("x", left);
+        rect.setAttribute("y", y1);
+        rect.setAttribute("width", plotWidth);
+        rect.setAttribute("height", Math.max(1, y2 - y1));
+        rect.setAttribute("fill", band.color);
+        svg.appendChild(rect);
+
+        const label = document.createElementNS(ns, "text");
+        label.setAttribute("x", left + 14);
+        label.setAttribute("y", y1 + Math.min(34, Math.max(23, (y2 - y1) / 2 + 7)));
+        label.setAttribute("class", "bandLabel");
+        label.textContent = band.label;
+        svg.appendChild(label);
+
+        const range = document.createElementNS(ns, "text");
+        range.setAttribute("x", width - right - 14);
+        range.setAttribute("y", y1 + Math.min(34, Math.max(23, (y2 - y1) / 2 + 7)));
+        range.setAttribute("class", "bandRange");
+        range.setAttribute("text-anchor", "end");
+        range.textContent = bandRangeText(band);
+        svg.appendChild(range);
+      }
+
+      const axis = document.createElementNS(ns, "line");
+      axis.setAttribute("x1", left);
+      axis.setAttribute("x2", left);
+      axis.setAttribute("y1", top);
+      axis.setAttribute("y2", top + plotHeight);
+      axis.setAttribute("class", "yAxisLine");
+      svg.appendChild(axis);
+
+      for (const tickValue of (options.yTicks || bandBoundaryTicks(options.bands))) {
+        const tickY = scaleY(tickValue, options.min, options.max, top, plotHeight);
+        const tickLine = document.createElementNS(ns, "line");
+        tickLine.setAttribute("x1", left - 7);
+        tickLine.setAttribute("x2", left);
+        tickLine.setAttribute("y1", tickY);
+        tickLine.setAttribute("y2", tickY);
+        tickLine.setAttribute("class", "yTickLine");
+        svg.appendChild(tickLine);
+
+        const tickText = document.createElementNS(ns, "text");
+        tickText.setAttribute("x", left - 11);
+        tickText.setAttribute("y", Math.max(top + 8, Math.min(top + plotHeight - 8, tickY)));
+        tickText.setAttribute("class", "yAxisText");
+        tickText.setAttribute("text-anchor", "end");
+        tickText.setAttribute("dominant-baseline", "middle");
+        tickText.textContent = fmtBandValue(tickValue);
+        svg.appendChild(tickText);
+      }
+
+      const validRows = rows.filter(row => Number.isFinite(row[options.field]));
+      const points = validRows.map(row => ({
+        row,
+        x: scaleX(rows.indexOf(row), rows.length, left, plotWidth),
+        y: scaleY(row[options.field], options.min, options.max, top, plotHeight)
+      }));
+
+      if (points.length) {
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", linePath(points));
+        path.setAttribute("class", "scoreLine");
+        svg.appendChild(path);
+
+        for (const point of points) {
+          const circle = document.createElementNS(ns, "circle");
+          circle.setAttribute("cx", point.x);
+          circle.setAttribute("cy", point.y);
+          circle.setAttribute("r", 4.5);
+          circle.setAttribute("class", "point");
+          const title = document.createElementNS(ns, "title");
+          title.textContent = `${point.row.trade_date} ${fmtScore(point.row[options.field])}`;
+          circle.appendChild(title);
+          svg.appendChild(circle);
+        }
+      }
+
+      const tickIndexes = rows.length <= 3 ? rows.map((_, index) => index) : [0, Math.floor((rows.length - 1) / 2), rows.length - 1];
+      for (const index of tickIndexes) {
+        const text = document.createElementNS(ns, "text");
+        text.setAttribute("x", scaleX(index, rows.length, left, plotWidth));
+        text.setAttribute("y", height - 16);
+        text.setAttribute("class", "axisText");
+        text.setAttribute("text-anchor", index === 0 ? "start" : index === rows.length - 1 ? "end" : "middle");
+        text.textContent = shortDate(rows[index]?.trade_date);
+        svg.appendChild(text);
+      }
+    }
+
+    async function loadData() {
+      const apiUrl = location.protocol === "file:"
+        ? "http://127.0.0.1:8765/api/market-cycle"
+        : "/api/market-cycle";
+      const response = await fetch(apiUrl, { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }
+
+    function updateSummary(rows, payload) {
+      const validRows = rows.filter(row => !row.error);
+      const latest = validRows[validRows.length - 1];
+      document.getElementById("empty").style.display = validRows.length ? "none" : "block";
+      document.getElementById("dateRange").textContent = validRows.length
+        ? `${validRows[0].trade_date} 至 ${latest.trade_date} · ${validRows.length} 个交易日`
+        : "暂无数据";
+      document.getElementById("dataRoot").textContent = payload.output_root || "";
+      document.getElementById("macroValue").textContent = fmtScore(latest?.macro_score);
+      document.getElementById("macroLabel").textContent = latest ? `${latest.macro_regime || "--"} · 仓位上限 ${fmtScore((latest.macro_position_limit ?? 0) * 100)}%` : "--";
+      document.getElementById("sentimentValue").textContent = fmtScore(latest?.sentiment_score);
+      document.getElementById("sentimentLabel").textContent = latest ? `${latest.sentiment_regime || "--"} · ${latest.attack_level || "--"}` : "--";
+    }
+
+    async function boot() {
+      try {
+        const payload = await loadData();
+        const rows = (payload.rows || []).filter(row => !row.error);
+        updateSummary(rows, payload);
+        renderChart(document.getElementById("macroChart"), rows, {
+          field: "macro_score",
+          min: 0,
+          max: 100,
+          bands: macroBands,
+          yTicks: [100, 58, 40, 30, 0]
+        });
+        renderChart(document.getElementById("sentimentChart"), rows, {
+          field: "sentiment_score",
+          min: -100,
+          max: 100,
+          bands: sentimentBands,
+          yTicks: [100, 50, 10, -20, -40, -100]
+        });
+      } catch (error) {
+        document.getElementById("empty").style.display = "block";
+        document.getElementById("empty").textContent = `读取数据失败：${error.message}。请确认本地服务已启动：python3 scripts/serve_market_cycle_dashboard.py --host 127.0.0.1 --port 8765`;
+      }
+    }
+
+    window.addEventListener("resize", () => boot());
+    boot();
+  </script>
+</body>
+</html>

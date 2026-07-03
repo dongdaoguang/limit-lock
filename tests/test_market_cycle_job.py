@@ -7,9 +7,11 @@ from limit_lock.market_cycle_job import (
     build_market_breadth_input,
     DailyMarketCycleJob,
     detect_limit_down_rows_from_snapshot,
+    enrich_market_breadth_input_with_macro_context,
     extract_index_snapshot_metrics,
     extract_index_metrics,
     find_local_previous_index_turnover_snapshot,
+    load_market_cycle_history_inputs,
     load_local_index_turnover_snapshot,
     load_local_market_breadth_snapshot,
     normalize_failed_limit_up_pool_rows,
@@ -81,13 +83,112 @@ class MarketCycleJobTest(unittest.TestCase):
 
         rows = build_market_cycle_decision_trace_rows(result)
 
-        self.assertEqual(len(rows), 11)
-        self.assertEqual(rows[0]["indicator"], "limit_up_heat")
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(rows[0]["indicator"], "F1_limit_up_rate")
         self.assertEqual(rows[0]["row_type"], "component")
-        self.assertEqual(rows[8]["indicator"], "total_score")
-        self.assertEqual(rows[8]["result_value"], result.score)
-        self.assertEqual(rows[9]["indicator"], "regime")
-        self.assertEqual(rows[9]["result_value"], result.regime)
+        self.assertNotIn("F8_advancer_rate", [row["indicator"] for row in rows])
+        self.assertEqual(rows[8]["indicator"], "bear_score")
+        self.assertNotIn("F8", rows[8]["input_value"])
+        self.assertEqual(rows[9]["indicator"], "sentiment_total")
+        self.assertEqual(rows[9]["result_value"], result.score)
+        self.assertEqual(rows[10]["indicator"], "history_path_factors")
+        self.assertEqual(rows[12]["indicator"], "regime")
+        self.assertEqual(rows[12]["result_value"], result.regime)
+        self.assertEqual(rows[13]["indicator"], "macro_cycle")
+        self.assertEqual(rows[15]["indicator"], "trade_policy")
+
+    def test_loads_market_cycle_history_inputs(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            previous_dir = market_cycle_output_dir(temp_dir, "2026-06-29")
+            previous_dir.mkdir(parents=True)
+            (previous_dir / "input.json").write_text(
+                "{"
+                '"trade_date": "2026-06-29",'
+                '"limit_up_count": 20,'
+                '"limit_down_count": 5,'
+                '"failed_limit_up_count": 10,'
+                '"highest_consecutive_boards": 3,'
+                '"advancers": 1200,'
+                '"decliners": 2600,'
+                '"metadata": {"snapshot_main_board_count": 3800}'
+                "}",
+                encoding="utf-8",
+            )
+            today_dir = market_cycle_output_dir(temp_dir, "2026-06-30")
+            today_dir.mkdir(parents=True)
+            (today_dir / "input.json").write_text(
+                "{"
+                '"trade_date": "2026-06-30",'
+                '"limit_up_count": 99,'
+                '"limit_down_count": 1,'
+                '"failed_limit_up_count": 8,'
+                '"highest_consecutive_boards": 7'
+                "}",
+                encoding="utf-8",
+            )
+
+            inputs = load_market_cycle_history_inputs(temp_dir, "2026-06-30")
+
+        self.assertEqual(len(inputs), 1)
+        self.assertEqual(inputs[0].trade_date, "2026-06-29")
+        self.assertEqual(inputs[0].metadata["snapshot_main_board_count"], 3800)
+
+    def test_enriches_macro_context_with_csv_history_ma20(self):
+        from limit_lock.market_cycle import MarketBreadthInput
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            for day in range(1, 20):
+                trade_date = f"2026-06-{day:02d}"
+                snapshot_dir = market_cycle_output_dir(temp_dir, trade_date)
+                snapshot_dir.mkdir(parents=True)
+                (snapshot_dir / "market_breadth_snapshot.csv").write_text(
+                    "trade_date,sequence,code,name,market_segment,latest_price,change_pct,change_amount,volume,"
+                    "amount_yuan,turnover_pct,open,high,low,previous_close,float_market_cap_yuan,"
+                    "total_market_cap_yuan,is_main_board_10cm,is_st_or_delisting,breadth_status,source\n"
+                    f"{trade_date},1,000001,平安银行,main_board_sz,{10 + day * 0.1},1.0,0.1,100,"
+                    "100000000,1.0,10.0,10.0,10.0,10.0,1000000000,"
+                    "1000000000,True,False,up,test\n",
+                    encoding="utf-8",
+                )
+            market_input = MarketBreadthInput(
+                trade_date="2026-06-20",
+                limit_up_count=1,
+                limit_down_count=0,
+                failed_limit_up_count=0,
+                highest_consecutive_boards=1,
+            )
+            payloads = {
+                "all_a_snapshot": {
+                    "rows": [
+                        {
+                            "f12": "000001",
+                            "f14": "平安银行",
+                            "f2": 12.5,
+                            "f3": 1.0,
+                            "f4": 0.1,
+                            "f5": 100,
+                            "f6": 100000000,
+                            "f8": 1.0,
+                            "f15": 12.5,
+                            "f16": 12.0,
+                            "f17": 12.1,
+                            "f18": 12.0,
+                        }
+                    ]
+                },
+                "index_snapshot": {"rows": []},
+            }
+
+            result = enrich_market_breadth_input_with_macro_context(
+                market_input,
+                payloads,
+                temp_dir,
+                "2026-06-20",
+            )
+
+        self.assertEqual(result.macro_total_count, 1)
+        self.assertEqual(result.macro_above_ma20_count, 1)
+        self.assertEqual(result.metadata["macro_ma20_sample_count"], 1)
 
     def test_tencent_index_kline_rows_do_not_fake_amount(self):
         payload = {

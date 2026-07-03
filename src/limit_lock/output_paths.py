@@ -7,6 +7,7 @@ from pathlib import Path
 
 MARKET_CYCLE_DIR = "1_market_cycle"
 THEME_SELECTION_DIR = "2_theme_selection"
+THS_CONCEPT_BOARD_DIR = "2_ths_concept_boards"
 INTRADAY_CANDIDATES_DIR = "3_intraday_candidates"
 STOCK_KLINE_ANALYSIS_DIR = "3_1_stock_kline_analysis"
 CANDIDATE_VALIDATION_DIR = "4_candidate_validation"
@@ -31,6 +32,10 @@ def market_cycle_output_dir(output_root: str | Path, trade_date: str) -> Path:
 
 def theme_selection_output_dir(output_root: str | Path, trade_date: str) -> Path:
     return module_output_dir(output_root, trade_date, THEME_SELECTION_DIR)
+
+
+def ths_concept_board_output_dir(output_root: str | Path, trade_date: str) -> Path:
+    return module_output_dir(output_root, trade_date, THS_CONCEPT_BOARD_DIR)
 
 
 def intraday_candidates_output_dir(output_root: str | Path, trade_date: str) -> Path:
